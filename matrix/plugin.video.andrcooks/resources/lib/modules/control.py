@@ -819,16 +819,16 @@ def syncAccounts():
 		if setting('umbrella.colorSecond') == 'false':
 			homeWindow.setProperty('umbrella.updateSettings', 'false')
 			setSetting('simkltoken', '')
-			setSetting('highlight.color', 'FFFFFF33')
-			setSetting('highlight.color.display', '[COLOR=FFFFFF33]FFFFFF33[/COLOR]')
+			setSetting('highlight.color', 'FFFF3030')
+			setSetting('highlight.color.display', '[COLOR=FFFF3030]FFFF3030[/COLOR]')
 			setSetting('movie.unaired.identify', 'FF5CFF34')
 			setSetting('movie.unaired.identify.display', '[COLOR=FF5CFF34]FF5CFF34[/COLOR]')
-			setSetting('dialogs.customcolor', 'FF00B8E6')
-			setSetting('dialogs.customcolor.display', '[COLOR=FF00B8E6]FF00B8E6[/COLOR]')
-			setSetting('dialogs.titlebar.color', 'FF00B8E6')
-			setSetting('dialogs.titlebar.color.display', '[COLOR=FF00B8E6]FF00B8E6[/COLOR]')
-			setSetting('dialogs.button.color', 'FF00B8E6')
-			setSetting('dialogs.button.color.display', '[COLOR=FF00B8E6]FF00B8E6[/COLOR]')
+			setSetting('dialogs.customcolor', 'FFFF3030')
+			setSetting('dialogs.customcolor.display', '[COLOR=FFFF3030]FFFF3030[/COLOR]')
+			setSetting('dialogs.titlebar.color', 'FFFF3030')
+			setSetting('dialogs.titlebar.color.display', '[COLOR=FFFF3030]FFFF3030[/COLOR]')
+			setSetting('dialogs.button.color', 'FFFF3030')
+			setSetting('dialogs.button.color.display', '[COLOR=FFFF3030]FFFF3030[/COLOR]')
 			setSetting('unaired.identify', 'FF34FF33')
 			setSetting('unaired.identify.display', '[COLOR=FF34FF33]FF34FF33[/COLOR]')
 			setSetting('playnext.background.color', 'FF000000')
@@ -853,13 +853,21 @@ def syncAccounts():
 			setSetting('sources.filepursuit.color.display', '[COLOR=FF00CC29]FF00CC29[/COLOR]')
 			homeWindow.setProperty('umbrella.updateSettings', 'true')
 			setSetting('umbrella.colorSecond', 'true')
-			notification('Umbrella', 'Reloading addon due to new settings added.')
+			notification('ANDRCOOKS', 'Reloading addon due to new settings added.')
+		if setting('andrcooks.redTheme') != 'true':
+			# One-time switch of the highlight and dialog colors to the ANDRCOOKS red.
+			homeWindow.setProperty('umbrella.updateSettings', 'false')
+			for key in ('highlight.color', 'dialogs.customcolor', 'dialogs.titlebar.color', 'dialogs.button.color'):
+				setSetting(key, 'FFFF3030')
+				setSetting(key + '.display', '[COLOR=FFFF3030]FFFF3030[/COLOR]')
+			homeWindow.setProperty('umbrella.updateSettings', 'true')
+			setSetting('andrcooks.redTheme', 'true')
 		if setting('umbrella.externalWarning') != 'true':
 			setSetting('umbrella.externalWarning', 'true')
 			from resources.help import help
 			help.get('externalProviders')
 		if setting('context.useUmbrellaContext') == 'true':
-			homeWindow.setProperty('context.umbrella.showUmbrella', '[B][COLOR '+setting('highlight.color')+']Umbrella[/COLOR][/B] - ')
+			homeWindow.setProperty('context.umbrella.showUmbrella', '[B][COLOR '+setting('highlight.color')+']ANDRCOOKS[/COLOR][/B] - ')
 		else:
 			homeWindow.setProperty('context.umbrella.showUmbrella', '')
 		homeWindow.setProperty('context.umbrella.highlightcolor', setting('highlight.color'))

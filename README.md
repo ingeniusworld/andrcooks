@@ -6,7 +6,7 @@ Compatible with Kodi 19, 20, 21, and 22.
 
 ## Current Versions:
 ANDRCOOKS - 6.8.05
-ANDRCOOKS Repo - 1.0.0
+ANDRCOOKS Repo - 1.0.1
 
 ## Installation Instructions:
 From Kodi:
@@ -16,7 +16,7 @@ For "Enter the paths or browse for the media locations" select "None" and input:
 
 **https://ingeniusworld.github.io/andrcooks/**
 
-(This address works once GitHub Pages is turned on for this repository. Without it, download `repository.andrcooks-1.0.0.zip` from this repository and use Install from Zip File.)
+The ANDRCOOKS repository also includes the CocoScrapers repository, so CocoScrapers installs with ANDRCOOKS.
 
 Then Select Done. For "Enter a name for this media source" input "ANDRCOOKS" or whatever you would like to name the source.
 Click Ok.

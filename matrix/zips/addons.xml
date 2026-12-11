@@ -4,6 +4,7 @@
 		<import addon="xbmc.python" version="3.0.0" />
 		<import addon="script.module.requests" />
 		<import addon="plugin.video.youtube" optional="true" />
+		<import addon="script.module.cocoscrapers" />
 	</requires>
 	<extension point="xbmc.python.pluginsource" library="umbrella.py">
 		<provides>video</provides>
@@ -409,7 +410,7 @@
 
 ### New
 - Add option to play YouTube error notification video upon playback failure</news></extension>
-</addon><addon id="repository.andrcooks" name="ANDRCOOKS Repository" version="1.0.0" provider-name="ANDRCOOKS">
+</addon><addon id="repository.andrcooks" name="ANDRCOOKS Repository" version="1.0.1" provider-name="ANDRCOOKS">
     <extension point="xbmc.addon.repository" name="ANDRCOOKS Repository">
         <dir minversion="18.9.701" maxversion="19.5">
             <info compressed="false">https://raw.githubusercontent.com/ingeniusworld/andrcooks/master/matrix/zips/addons.xml</info>
@@ -425,6 +426,11 @@
             <info compressed="false">https://raw.githubusercontent.com/ingeniusworld/andrcooks/master/omega/zips/addons.xml</info>
             <checksum>https://raw.githubusercontent.com/ingeniusworld/andrcooks/master/omega/zips/addons.xml.md5</checksum>
             <datadir zip="true">https://raw.githubusercontent.com/ingeniusworld/andrcooks/master/omega/zips/</datadir>
+        </dir>
+        <dir minversion="19.0">
+            <info compressed="false">https://raw.githubusercontent.com/not-coco-joe/repository.cocoscrapers/master/zips/addons.xml</info>
+            <checksum>https://raw.githubusercontent.com/not-coco-joe/repository.cocoscrapers/master/zips/addons.xml.md5</checksum>
+            <datadir zip="true">https://raw.githubusercontent.com/not-coco-joe/repository.cocoscrapers/master/zips/</datadir>
         </dir>
     </extension>
     <extension point="xbmc.addon.metadata">

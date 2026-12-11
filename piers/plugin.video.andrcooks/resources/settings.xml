@@ -91,14 +91,14 @@
 				</setting>
 				<setting id="highlight.color.display" type="string" label="40039" help="">
 					<level>0</level>
-					<default>[COLOR=FF33ADFF]FF33ADFF[/COLOR]</default> <!-- Blue -->
+					<default>[COLOR=FFFF3030]FFFF3030[/COLOR]</default> <!-- ANDRCOOKS red -->
 					<control type="button" format="action">
 						<data>RunPlugin(plugin://plugin.video.andrcooks/?action=colorpicker&amp;setting=highlight.color)</data>
 					</control>
 				</setting>
 				<setting id="highlight.color" type="string" label="40039" help="">
 					<level>0</level>
-					<default>FF33ADFF</default> <!-- Blue -->
+					<default>FFFF3030</default> <!-- ANDRCOOKS red -->
 					<dependencies>
 						<dependency type="visible">
 							<condition on="property" name="InfoBool">false</condition>
@@ -738,7 +738,7 @@
 				</setting>
 				<setting id="dialogs.customcolor.display" type="string" label="40424" help="" parent="dialogs.lightordarkmode">
 					<level>0</level>
-					<default>[COLOR=FF00B8E6]FF00B8E6[/COLOR]</default> <!-- Blue -->
+					<default>[COLOR=FFFF3030]FFFF3030[/COLOR]</default> <!-- ANDRCOOKS red -->
 					<dependencies>
 						<dependency type="visible">
 							<and>
@@ -753,7 +753,7 @@
 				</setting>
 				<setting id="dialogs.customcolor" type="string" label="35526" help="">
 					<level>0</level>
-					<default>FF00B8E6</default> <!-- Blue -->
+					<default>FFFF3030</default> <!-- ANDRCOOKS red -->
 					<dependencies>
 						<dependency type="visible">
 							<condition on="property" name="InfoBool">false</condition>
@@ -773,7 +773,7 @@
 				</setting>
 				<setting id="dialogs.titlebar.color.display" type="string" label="40419" help="" parent="dialogs.usecolortitle">
 					<level>0</level>
-					<default>[COLOR=FF00B8E6]FF00B8E6[/COLOR]</default> <!-- Blue -->
+					<default>[COLOR=FFFF3030]FFFF3030[/COLOR]</default> <!-- ANDRCOOKS red -->
 					<dependencies>
 						<dependency type="visible">
 							<and>
@@ -788,7 +788,7 @@
 				</setting>
 				<setting id="dialogs.titlebar.color" type="string" label="40419" help="">
 					<level>0</level>
-					<default>FF00B8E6</default> <!-- Blue -->
+					<default>FFFF3030</default> <!-- ANDRCOOKS red -->
 					<dependencies>
 						<dependency type="visible">
 							<condition on="property" name="InfoBool">false</condition>
@@ -798,7 +798,7 @@
 				</setting>
 				<setting id="dialogs.button.color.display" type="string" label="40421" help="" parent="dialogs.usecolortitle">
 					<level>0</level>
-					<default>[COLOR=FF00B8E6]FF00B8E6[/COLOR]</default> <!-- Blue -->
+					<default>[COLOR=FFFF3030]FFFF3030[/COLOR]</default> <!-- ANDRCOOKS red -->
 					<dependencies>
 						<dependency type="visible">
 							<and>
@@ -813,7 +813,7 @@
 				</setting>
 				<setting id="dialogs.button.color" type="string" label="40421" help="">
 					<level>0</level>
-					<default>FF00B8E6</default> <!-- Blue -->
+					<default>FFFF3030</default> <!-- ANDRCOOKS red -->
 					<dependencies>
 						<dependency type="visible">
 							<condition on="property" name="InfoBool">false</condition>
@@ -4742,12 +4742,12 @@
 			<group id="1" label="40450">
 				<setting id="provider.external.enabled" type="boolean" label="40444" help="">
 					<level>0</level>
-					<default>false</default>
+					<default>true</default>
 					<control type="toggle"/>
 				</setting>
 				<setting id="external_provider.name" type="string" label="40445" help="">
 					<level>0</level>
-					<default/>
+					<default>cocoscrapers</default>
 					<constraints>
 						<allowempty>true</allowempty>
 					</constraints>
@@ -4761,7 +4761,7 @@
 				</setting>
 				<setting id="external_provider.module" type="string" label="40445" help="">
 					<level>0</level>
-					<default/>
+					<default>script.module.cocoscrapers</default>
 					<constraints>
 						<allowempty>true</allowempty>
 					</constraints>
@@ -7605,6 +7605,16 @@
 					<control type="toggle"/>
 				</setting>
 				<setting id="umbrella.colorSecond" type="boolean" label="CS" help="">
+					<level>0</level>
+					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition on="property" name="InfoBool">false</condition>
+						</dependency>
+					</dependencies>
+					<control type="toggle"/>
+				</setting>
+				<setting id="andrcooks.redTheme" type="boolean" label="rt" help="">
 					<level>0</level>
 					<default>false</default>
 					<dependencies>
