@@ -79,12 +79,28 @@ def _view_request_matches():
 		return False
 
 
+# Poster views that show each cover with its title (InfoWall in Estuary-based skins).
+POSTER_VIEWS = {'skin.estuary': 54, 'skin.umbrestuary': 54}
+POSTER_CONTENT = ('movies', 'tvshows', 'seasons')
+
+
+def _poster_view(content):
+	if content not in POSTER_CONTENT: return None
+	try:
+		if control.setting('views.posters') != 'true': return None
+	except Exception:
+		return None
+	return POSTER_VIEWS.get(control.skin)
+
+
 def setView(content, viewDict=None):
 	# Resolve the preference first: most skins have no override to wait for.
 	view = (viewDict or {}).get(control.skin)
+	poster_view = _poster_view(content)
+	if poster_view is not None: view = poster_view
 	connection = None
 	try:
-		if control.existsPath(control.viewsFile):
+		if poster_view is None and control.existsPath(control.viewsFile):
 			connection = db.connect(control.viewsFile, timeout=0.25)
 			row = connection.execute('SELECT view_id FROM views WHERE skin=? AND view_type=?',
 				(control.skin, content)).fetchone()

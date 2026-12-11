@@ -6387,3 +6387,11 @@ msgstr ""
 msgctxt "#40871"
 msgid "Allows ANDRCOOKS to read Trakt indicators, lists, and resume information while preventing ANDRCOOKS from reporting playback or automatically marking items watched during playback. Use this when another add-on, such as the Trakt add-on, reports your playback."
 msgstr ""
+
+msgctxt "#40900"
+msgid "Show movies and TV shows as covers with titles"
+msgstr ""
+
+msgctxt "#40901"
+msgid "Shows movie and TV show covers with their titles in Estuary and Umbrestuary skins. Turn this off to go back to the default view."
+msgstr ""

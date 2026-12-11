@@ -468,6 +468,11 @@
 					<default>true</default>
 					<control type="toggle"/>
 				</setting>
+				<setting id="views.posters" type="boolean" label="40900" help="40901">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
 			</group>
 			<group id="2" label="35055">
 				<setting id="sort.movies.tmdblist.type" type="integer" label="40616" help="">
