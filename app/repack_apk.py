@@ -279,7 +279,9 @@ def brand_colors(work):
         text = read(f)
         new = text
         for old, rep in COLOR_SWAPS.items():
-            new = re.sub(re.escape(old), rep, new, flags=re.I)
+            # apktool writes colors with an alpha part, like #ff0e5a91.
+            new = re.sub(r"#(ff)?%s\b" % old[1:], lambda m: "#" + (m.group(1) or "") + rep[1:],
+                         new, flags=re.I)
         new = re.sub(r'(<color name="principal_color">)[^<]*(</color>)', r"\g<1>%s\g<2>" % PRINCIPAL, new)
         if new != text:
             write(f, new)
