@@ -130,6 +130,14 @@ jobs:
           path: build/apk
           merge-multiple: true
 
+      # Kodi's own app on the same emulator, to tell an emulator problem
+      # from a problem in the ANDRCOOKS build
+      - name: Download Kodi for comparison
+        run: |
+          set -euo pipefail
+          URL=$(python3 app/find_kodi.py --arch arm64-v8a --major 21 --version "${{ inputs.kodi_version }}")
+          curl -fsSL --retry 3 -o build/kodi.apk "$URL"
+
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -148,7 +156,9 @@ jobs:
           disk-size: 6000M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
-          script: bash app/device_check.sh "$(ls build/apk/*.apk | head -1)"
+          script: |
+            bash app/device_check.sh build/kodi.apk org.xbmc.kodi Kodi || echo "::warning::Kodi itself did not stay open on the emulator"
+            bash app/device_check.sh "$(ls build/apk/*.apk | head -1)" com.andrcooks.tv ANDRCOOKS
 
       - uses: actions/upload-artifact@v5
         if: always()
