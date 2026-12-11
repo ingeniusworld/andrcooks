@@ -17,7 +17,11 @@ note() {  # one GitHub notice per call, multi-line text allowed
 
 adb wait-for-device
 echo "Android $(adb shell getprop ro.build.version.release | tr -d '\r'), ABIs: $(adb shell getprop ro.product.cpu.abilist | tr -d '\r')" | note "Test phone"
+adb logcat -G 16M >/dev/null 2>&1 || true
 adb logcat -c
+# keep the whole log from the start, since Kodi writes a lot
+adb logcat > "$OUT/logcat.txt" 2>&1 &
+LOGPID=$!
 if ! adb install -r -g "$APK" > "$OUT/install.txt" 2>&1; then
   note "Install failed" < "$OUT/install.txt"
   exit 1
@@ -38,7 +42,7 @@ done
 sleep 20
 if adb shell pidof "$PKG" >/dev/null 2>&1; then ALIVE=yes; else ALIVE=no; fi
 
-adb logcat -d > "$OUT/logcat.txt" 2>&1
+kill $LOGPID 2>/dev/null; sleep 1
 adb shell screencap -p /sdcard/screen.png && adb pull /sdcard/screen.png "$OUT/screen.png" >/dev/null 2>&1
 
 echo "Running after ~4 minutes: $ALIVE" | note "Result"
