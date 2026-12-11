@@ -5,7 +5,7 @@ ANDRCOOKS is a rebranded build of [Umbrella](https://github.com/umbrellaplug/umb
 Compatible with Kodi 19, 20, 21, and 22.
 
 ## Current Versions:
-ANDRCOOKS - 6.8.07
+ANDRCOOKS - 6.8.08
 ANDRCOOKS Repo - 1.0.1
 ANDRCOOKS Skin - 1.0.0 (Kodi 20 and 21)
 
@@ -33,6 +33,9 @@ Select "Install From Repository" then ANDRCOOKS Repository then Video Add-ons th
 On Kodi 20 or 21, select "Install From Repository" then ANDRCOOKS Repository then Look and feel then Skin then ANDRCOOKS, and say Yes when Kodi asks to switch skins. You can switch back any time under Settings > Interface > Skin.
 
 The ANDRCOOKS skin is based on Umbrestuary by Ivar Brandt, a modified version of the Estuary skin, with a red theme and the ANDRCOOKS logo.
+
+## ANDRCOOKS app (Android and Fire TV)
+A stand-alone ANDRCOOKS app, with the add-on, skin and CocoScrapers already installed, is built from Kodi's Android release. See [app/README.md](app/README.md).
 
 ## Setup Instructions
 

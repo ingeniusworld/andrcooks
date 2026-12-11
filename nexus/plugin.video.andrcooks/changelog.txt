@@ -1,3 +1,6 @@
+[B]Update - v6.8.08 - Dec 11th, 2026[/B]
+--[Fix] The External Providers note no longer opens on first start, since CocoScrapers is already turned on. It still shows if external providers are off. Its title now says ANDRCOOKS.
+
 [B]Update - v6.8.04 - Dec 5th, 2026[/B]
 --[Fix] AllDebrid playback works again. AllDebrid now gives download links without a file name, and Umbrella rejected every one of them, so it went through all the sources without playing any. Links like these are now accepted from any debrid service, while links to archives and other non-video files are still skipped.
 
