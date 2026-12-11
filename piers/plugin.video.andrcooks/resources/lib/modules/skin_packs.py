@@ -49,7 +49,7 @@ class iconPackHandler:
 		#we need to walk the directory now and get all the pre-installed skin packs
 		try:
 			import requests
-			repo_xml = requests.get('https://raw.githubusercontent.com/ingeniusworld/umbrellaplug.github.io/master/matrix/xml/skinpack/Skins.xml')
+			repo_xml = requests.get('https://raw.githubusercontent.com/ingeniusworld/andrcooks/master/matrix/xml/skinpack/Skins.xml')
 			if not repo_xml.status_code == 200:
 				from resources.lib.modules import log_utils
 				return log_utils.log('Could not connect to remote repo XML: status code = %s' % repo_xml.status_code, level=log_utils.LOGINFO)

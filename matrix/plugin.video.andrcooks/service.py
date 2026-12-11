@@ -192,7 +192,7 @@ class AddonCheckUpdate:
 			if len(local_version) > 6: #test version
 				repo_xml = requests.get('https://raw.githubusercontent.com/umbrellakodi/umbrellakodi.github.io/master/matrix/plugin.video.andrcooks/addon.xml')
 			else:
-				repo_xml = requests.get('https://raw.githubusercontent.com/ingeniusworld/umbrellaplug.github.io/master/matrix/plugin.video.andrcooks/addon.xml')
+				repo_xml = requests.get('https://raw.githubusercontent.com/ingeniusworld/andrcooks/master/matrix/plugin.video.andrcooks/addon.xml')
 			if not repo_xml.status_code == 200:
 				return control.log('[ plugin.video.andrcooks ]  Could not connect to remote repo XML: status code = %s' % repo_xml.status_code, LOGINFO)
 			repo_version = re.findall(r'<addon id=\"plugin.video.andrcooks\".+version=\"(\d*.\d*.\d*)\"', repo_xml.text)[0]

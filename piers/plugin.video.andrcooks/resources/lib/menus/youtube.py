@@ -10,7 +10,7 @@ from resources.lib.modules import youtube_menu
 class yt_index:  # initializes as musicvids, functions can override based on action and subid.
 	def __init__(self):
 		self.action = 'musicvids'
-		self.base_url = 'https://raw.githubusercontent.com/ingeniusworld/umbrellaplug.github.io/master/matrix/xml/youtube/'
+		self.base_url = 'https://raw.githubusercontent.com/ingeniusworld/andrcooks/master/matrix/xml/youtube/'
 		self.mainmenu = self.base_url + 'musicvids.txt'
 		self.submenu = '%s/%s.txt'
 		self.default_icon = '%s/icons/music_video_folder_icon.png'
@@ -21,7 +21,7 @@ class yt_index:  # initializes as musicvids, functions can override based on act
 		try:
 			if action == 'youtube':
 				self.action = 'youtube'
-				self.base_url = 'https://raw.githubusercontent.com/ingeniusworld/umbrellaplug.github.io/master/matrix/xml/youtube/'
+				self.base_url = 'https://raw.githubusercontent.com/ingeniusworld/andrcooks/master/matrix/xml/youtube/'
 				self.mainmenu = self.base_url + 'ytmain.txt'
 			self.submenu = self.submenu % (self.base_url, '%s')
 			self.default_icon = self.default_icon % (self.base_url)

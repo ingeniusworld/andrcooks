@@ -14,7 +14,7 @@ System > File Manager > Select Add Source
 
 For "Enter the paths or browse for the media locations" select "None" and input:
 
-**https://ingeniusworld.github.io/umbrellaplug.github.io/**
+**https://ingeniusworld.github.io/andrcooks/**
 
 (This address works once GitHub Pages is turned on for this repository. Without it, download `repository.andrcooks-1.0.0.zip` from this repository and use Install from Zip File.)
 

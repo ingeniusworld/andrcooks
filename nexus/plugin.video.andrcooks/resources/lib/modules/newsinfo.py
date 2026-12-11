@@ -8,7 +8,7 @@ from resources.lib.modules.control import addonPath, addonId, joinPath
 from resources.lib.windows.textviewer import TextViewerXML
 
 umbrella_path = addonPath(addonId())
-news_file = 'https://raw.githubusercontent.com/ingeniusworld/umbrellaplug.github.io/master/matrix/plugin.video.andrcooks/newsinfo.txt'
+news_file = 'https://raw.githubusercontent.com/ingeniusworld/andrcooks/master/matrix/plugin.video.andrcooks/newsinfo.txt'
 local_news = joinPath(umbrella_path, 'newsinfo.txt')
 
 
