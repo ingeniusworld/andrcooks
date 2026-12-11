@@ -40,8 +40,6 @@ if adb shell pidof "$PKG" >/dev/null 2>&1; then ALIVE=yes; else ALIVE=no; fi
 
 adb logcat -d > "$OUT/logcat.txt" 2>&1
 adb shell screencap -p /sdcard/screen.png && adb pull /sdcard/screen.png "$OUT/screen.png" >/dev/null 2>&1
-LOGDIR="/sdcard/Android/data/$PKG/files/.kodi/temp"
-adb shell cat "$LOGDIR/kodi.log" > "$OUT/app.log" 2>/dev/null || true
 
 echo "Running after ~4 minutes: $ALIVE" | note "Result"
 sort -u "$OUT/screen_text.txt" 2>/dev/null | head -40 | note "Text seen on screen"
@@ -50,11 +48,10 @@ grep -E " F |E AndroidRuntime|Abort message|JNI DETECTED|ClassNotFound|NoSuchMet
   | grep -vE "native: #|  at |- (locked|waiting|sleeping)|\| (group|sCount|state|stack)=|^.{30,60}runtime.cc:[0-9]+\]   *$" \
   | head -50 | cut -c1-500 | note "Crash reason"
 # Kodi's own messages go to the log under the name "Kodi"
-grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" | cut -c1-300 | tail -70 | note "App messages"
-if [ -s "$OUT/app.log" ]; then
-  grep -nE 'ERROR|Loading skin|skin\.andrcooks|plugin\.video\.andrcooks|ANDRCOOKS|startup|Starting' "$OUT/app.log" | head -80 | note "App log"
-else
-  echo "No app log found at $LOGDIR" | note "App log"
-fi
+grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" | cut -c1-300 | tail -25 | note "App messages"
+# which skin loaded and what the add-ons did, from Kodi's own messages
+grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" \
+  | grep -E "Loading skin|skin\.andrcooks|lookandfeel|plugin\.video\.andrcooks|repository\.andrcooks|cocoscrapers.*(Starting|Finished)|error <general>: .*andrcooks" \
+  | cut -c1-300 | head -40 | note "Skin and add-ons"
 adb uninstall "$PKG" >/dev/null 2>&1 || true
 [ "$ALIVE" = yes ]
