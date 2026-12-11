@@ -1,4 +1,4 @@
-<addon id="plugin.video.andrcooks" name="ANDRCOOKS" provider-name="ANDRCOOKS" version="6.8.04">
+<addon id="plugin.video.andrcooks" name="ANDRCOOKS" provider-name="ANDRCOOKS" version="6.8.05">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 		<import addon="script.module.requests" />

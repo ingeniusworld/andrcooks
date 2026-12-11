@@ -5,7 +5,7 @@ ANDRCOOKS is a rebranded build of [Umbrella](https://github.com/umbrellaplug/umb
 Compatible with Kodi 19, 20, 21, and 22.
 
 ## Current Versions:
-ANDRCOOKS - 6.8.04
+ANDRCOOKS - 6.8.05
 ANDRCOOKS Repo - 1.0.0
 
 ## Installation Instructions:
