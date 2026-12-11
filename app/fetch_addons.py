@@ -13,6 +13,7 @@ import io
 import os
 import shutil
 import sys
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
@@ -34,10 +35,23 @@ KODI = "https://mirrors.kodi.tv/addons/%s/"
 CORE_PREFIXES = ("xbmc.", "kodi.")
 
 
-def fetch(url):
+def _fetch_once(url):
     req = urllib.request.Request(url, headers={"User-Agent": "andrcooks-app-build"})
     with urllib.request.urlopen(req, timeout=120) as r:
         return r.read()
+
+
+def fetch(url, tries=4):
+    """Download url, trying again after a dropped or timed-out connection."""
+    import time
+    for n in range(1, tries + 1):
+        try:
+            return _fetch_once(url)
+        except (OSError, urllib.error.URLError) as e:
+            if n == tries:
+                raise
+            print("download failed (%s), trying again: %s" % (e, url), file=sys.stderr)
+            time.sleep(5 * n)
 
 
 class Source:
