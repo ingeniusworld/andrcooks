@@ -38,6 +38,8 @@ for i in $(seq 1 48); do
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 &&
     adb shell cat /sdcard/ui.xml 2>/dev/null | grep -oE 'text="[^"]+"' | sort -u >> "$OUT/screen_text.txt"
   if [ $i -ge 12 ] && [ "$ALIVE" = no ]; then break; fi
+  # ANDRCOOKS's skin shows a help note on first start: press its OK once, as a person would
+  if [ $i -eq 30 ] && [ "$PKG" = com.andrcooks ]; then adb shell input keyevent KEYCODE_ENTER || true; fi
 done
 sleep 20
 if adb shell pidof "$PKG" >/dev/null 2>&1; then ALIVE=yes; else ALIVE=no; fi
