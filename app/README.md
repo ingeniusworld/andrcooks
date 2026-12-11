@@ -52,7 +52,9 @@ that change the app.
    app id, name and artwork. Kodi's code finds its own parts by the app id, so
    its Java parts move to `com.andrcooks` and the same name is swapped inside
    its native libraries (the id has the same length as `org.xbmc.kodi`, so the
-   libraries keep their layout). The start screen messages say ANDRCOOKS. It
+   libraries keep their layout). The start screen messages say ANDRCOOKS,
+   the picture behind them is the ANDRCOOKS logo instead of Kodi's, and its
+   progress bar is red. It
    then calls `kodi_brand.py`, which preloads the
    add-ons and skin, makes the ANDRCOOKS skin the default, lets add-ons update
    from the ANDRCOOKS repository and replaces the Kodi name in the interface

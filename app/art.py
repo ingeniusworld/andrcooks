@@ -65,6 +65,13 @@ def make(kind, size, art_dir):
         return canvas
     if kind == "splash":
         return _cover(_load(art_dir, "fanart.jpg"), size)
+    if kind == "launch":
+        # Android start screen. Android crops it to fill the screen from the
+        # middle, so on a phone held upright only a narrow middle strip shows:
+        # the logo stays small and centred on a plain dark background.
+        side = int(min(w, h) * 0.42)
+        logo = _contain(_load(art_dir, "icon.png"), (side, side))
+        return _centered(Image.new("RGBA", size, DARK + (255,)), logo)
     raise ValueError(kind)
 
 
@@ -73,7 +80,7 @@ def replace_image(path, art_dir, kind):
     with Image.open(path) as old:
         size, fmt, mode = old.size, old.format, old.mode
     new = make(kind, size, art_dir)
-    if fmt == "JPEG" or mode in ("RGB", "L", "P") and kind in ("splash", "banner", "background"):
+    if fmt == "JPEG" or mode in ("RGB", "L", "P") and kind in ("splash", "launch", "banner", "background"):
         new = new.convert("RGB")
     save = {"format": fmt}
     if fmt == "JPEG":

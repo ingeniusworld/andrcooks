@@ -245,11 +245,16 @@ def brand_artwork(work, art_dir):
     write(path, manifest)
 
     # Splash screen and any other Kodi logo pictures in the app's resources.
+    launch = 0
     for f in sorted(glob.glob(os.path.join(work, "res", "*", "*"))):
         base = os.path.splitext(os.path.basename(f))[0].lower()
         if f in done or not f.endswith(RASTER) or f.endswith(".9.png"):
             continue
-        if "splash" in base:
+        if "applaunch" in base:
+            # The picture behind the start screen and its permission box.
+            art.replace_image(f, art_dir, "launch")
+            launch += 1
+        elif "splash" in base:
             art.replace_image(f, art_dir, "splash")
         elif "kodi" in base or "xbmc" in base or "logo" in base or base.startswith("ic_launcher"):
             art.replace_image(f, art_dir, "icon")
@@ -258,6 +263,28 @@ def brand_artwork(work, art_dir):
         else:
             continue
         print("picture: %s" % os.path.relpath(f, work))
+    if not launch:
+        raise SystemExit("no start screen picture (applaunch_screen) found to replace")
+    brand_colors(work)
+
+
+# Kodi's blue in the start screen's progress bar, and the reds that replace it.
+COLOR_SWAPS = {"#0E5A91": "#8B0000", "#E5F7FF": "#FFD6D6"}
+PRINCIPAL = "#FF3030"
+
+
+def brand_colors(work):
+    changed = []
+    for f in sorted(glob.glob(os.path.join(work, "res", "*", "*.xml"))):
+        text = read(f)
+        new = text
+        for old, rep in COLOR_SWAPS.items():
+            new = re.sub(re.escape(old), rep, new, flags=re.I)
+        new = re.sub(r'(<color name="principal_color">)[^<]*(</color>)', r"\g<1>%s\g<2>" % PRINCIPAL, new)
+        if new != text:
+            write(f, new)
+            changed.append(os.path.relpath(f, work))
+    print("colors: %s" % (", ".join(changed) or "none changed"))
 
 
 # ---------------------------------------------------------------- main
