@@ -57,5 +57,10 @@ grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" | cut -c1-300 | tail -25 | note "A
 grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" \
   | grep -E "Loading skin|andrcooks\.autostart|Activating window ID: 10025|skin\.andrcooks|lookandfeel|plugin\.video\.andrcooks|repository\.andrcooks|cocoscrapers.*(Starting|Finished)|error <general>: .*andrcooks" \
   | cut -c1-300 | head -40 | note "Skin and add-ons"
+# whether the start-up add-on opened ANDRCOOKS (printed in full, not as a notice)
+echo "== $LABEL start-up messages"
+grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" \
+  | grep -E "andrcooks\.autostart|plugin://plugin\.video\.andrcooks|plugin\.video\.andrcooks.*(Starting|Running|Invoking|script)" \
+  | cut -c1-300 | head -40 || true
 adb uninstall "$PKG" >/dev/null 2>&1 || true
 [ "$ALIVE" = yes ]

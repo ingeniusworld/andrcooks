@@ -16,6 +16,7 @@ def main():
     if not ADDON.getSettingBool("open_on_start"):
         return
     monitor = xbmc.Monitor()
+    xbmc.log("[service.andrcooks.autostart] waiting for the home screen", xbmc.LOGINFO)
     for _ in range(240):  # up to two minutes
         if monitor.waitForAbort(0.5):
             return
