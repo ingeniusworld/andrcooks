@@ -87,8 +87,12 @@ def rename_ids(work, manifest, old_pkg, new_pkg):
     text = read(yml)
     text, n = re.subn(r"renameManifestPackage:.*", "renameManifestPackage: %s" % new_pkg, text)
     if not n:
+        # Newer apktool 2.x leaves empty settings out of apktool.yml.
+        text, n = re.subn(r"^packageInfo:\n", "packageInfo:\n  renameManifestPackage: %s\n" % new_pkg,
+                          text, count=1, flags=re.M)
+    if not n:
         print(text)
-        raise SystemExit("apktool.yml has no renameManifestPackage entry (apktool 2.x is needed)")
+        raise SystemExit("apktool.yml has no packageInfo section (apktool 2.x is needed)")
     write(yml, text)
 
 
