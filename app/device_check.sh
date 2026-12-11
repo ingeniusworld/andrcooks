@@ -55,7 +55,7 @@ grep -E " F |E AndroidRuntime|Abort message|JNI DETECTED|ClassNotFound|NoSuchMet
 grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" | cut -c1-300 | tail -25 | note "App messages"
 # which skin loaded and what the add-ons did, from Kodi's own messages
 grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" \
-  | grep -E "Loading skin|skin\.andrcooks|lookandfeel|plugin\.video\.andrcooks|repository\.andrcooks|cocoscrapers.*(Starting|Finished)|error <general>: .*andrcooks" \
+  | grep -E "Loading skin|andrcooks\.autostart|Activating window ID: 10025|skin\.andrcooks|lookandfeel|plugin\.video\.andrcooks|repository\.andrcooks|cocoscrapers.*(Starting|Finished)|error <general>: .*andrcooks" \
   | cut -c1-300 | head -40 | note "Skin and add-ons"
 adb uninstall "$PKG" >/dev/null 2>&1 || true
 [ "$ALIVE" = yes ]

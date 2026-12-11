@@ -23,6 +23,7 @@ import shutil
 import art
 
 DEFAULT_SKIN = "skin.andrcooks"
+APP_ADDONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "addons")
 
 
 def copy_addons(tree, addons_src):
@@ -141,6 +142,9 @@ def replace_media(tree, art_dir):
 
 def brand_tree(tree, addons_src, art_dir, app_name="ANDRCOOKS", skin=DEFAULT_SKIN):
     ids = copy_addons(tree, addons_src)
+    # Add-ons made only for the app, like the one that opens ANDRCOOKS at start.
+    if os.path.isdir(APP_ADDONS):
+        ids += copy_addons(tree, APP_ADDONS)
     if skin not in ids and not os.path.isdir(os.path.join(tree, "addons", skin)):
         raise SystemExit("default skin %s is missing from the add-ons" % skin)
     added = add_to_manifest(tree, ids)

@@ -56,7 +56,10 @@ that change the app.
    the picture behind them is the ANDRCOOKS logo instead of Kodi's, and its
    progress bar is red. It
    then calls `kodi_brand.py`, which preloads the
-   add-ons and skin, makes the ANDRCOOKS skin the default, lets add-ons update
+   add-ons and skin (plus `addons/service.andrcooks.autostart`, which opens
+   the ANDRCOOKS add-on once the home screen is ready; Back leads to the home
+   screen, and it can be turned off in its settings), makes the ANDRCOOKS skin
+   the default, lets add-ons update
    from the ANDRCOOKS repository and replaces the Kodi name in the interface
    text. Then it rebuilds, aligns and signs the APK.
 4. The "Start on Android" job installs the arm64 file and Kodi's own app on an
