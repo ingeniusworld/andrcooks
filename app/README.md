@@ -9,7 +9,7 @@ these already installed and turned on:
 - CocoScrapers and everything the add-ons need
 
 It has its own name, icon, TV banner and splash screen, and its own app id
-(`com.andrcooks.tv`), so it installs next to a normal Kodi without touching it.
+(`com.andrcooks`), so it installs next to a normal Kodi without touching it.
 
 ## Which file to install
 
@@ -48,11 +48,17 @@ that change the app.
 2. `fetch_addons.py` gathers the ANDRCOOKS add-ons from this repository and
    their dependencies from the CocoScrapers repository and Kodi's official
    add-on repository.
-3. `repack_apk.py` unpacks Kodi's APK with apktool, gives it the ANDRCOOKS
-   app id, name and artwork, then calls `kodi_brand.py`, which preloads the
+3. `repack_apk.py` unpacks Kodi's APK with apktool and gives it the ANDRCOOKS
+   app id, name and artwork. Kodi's code finds its own parts by the app id, so
+   its Java parts move to `com.andrcooks` and the same name is swapped inside
+   its native libraries (the id has the same length as `org.xbmc.kodi`, so the
+   libraries keep their layout). The start screen messages say ANDRCOOKS. It
+   then calls `kodi_brand.py`, which preloads the
    add-ons and skin, makes the ANDRCOOKS skin the default, lets add-ons update
    from the ANDRCOOKS repository and replaces the Kodi name in the interface
    text. Then it rebuilds, aligns and signs the APK.
+4. The "Start on Android" job installs the arm64 file and Kodi's own app on an
+   Android 11 emulator, opens each one and reports whether it stays open.
 
 ### Signing key
 

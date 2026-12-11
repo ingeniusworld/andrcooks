@@ -158,7 +158,7 @@ jobs:
           disable-animations: true
           script: |
             bash app/device_check.sh build/kodi.apk org.xbmc.kodi Kodi || echo "::warning::Kodi itself did not stay open on the emulator"
-            bash app/device_check.sh "$(ls build/apk/*.apk | head -1)" com.andrcooks.tv ANDRCOOKS
+            bash app/device_check.sh "$(ls build/apk/*.apk | head -1)" com.andrcooks ANDRCOOKS
 
       - uses: actions/upload-artifact@v5
         if: always()

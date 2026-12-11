@@ -6,7 +6,7 @@
 #   bash app/device_check.sh path/to/ANDRCOOKS.apk [app id] [label]
 set -u
 APK="$1"
-PKG="${2:-com.andrcooks.tv}"
+PKG="${2:-com.andrcooks}"
 LABEL="${3:-ANDRCOOKS}"
 OUT="build/device/$LABEL"
 mkdir -p "$OUT"

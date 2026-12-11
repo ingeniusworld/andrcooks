@@ -1,8 +1,8 @@
 """Build the ANDRCOOKS Android app from Kodi's official Android app.
 
 Kodi is open source (GPL-2.0-or-later). This unpacks the official APK with
-apktool, gives it its own app id, name and artwork so it installs beside a
-normal Kodi without clashing, preloads the ANDRCOOKS add-ons and skin into
+apktool, gives it its own app id (com.andrcooks), name and artwork so it
+installs beside a normal Kodi without clashing, preloads the ANDRCOOKS add-ons and skin into
 its assets, then rebuilds, aligns and signs it.
 
   python3 app/repack_apk.py --apk kodi.apk --addons build/addons \
@@ -47,95 +47,80 @@ def write(path, text):
 
 # ---------------------------------------------------------------- app id
 
-def rename_ids(work, manifest, old_pkg, new_pkg):
-    """Give Kodi's content providers and permissions their own names, so the
-    app installs beside a normal Kodi. Class names stay as they are."""
-    root = ET.fromstring(manifest)
-    names = set()
-    for el in root.iter():
-        auth = el.get(A + "authorities")
-        if auth:
-            names.update(x for x in auth.split(";") if x.startswith(old_pkg))
-        if el.tag == "permission" and (el.get(A + "name") or "").startswith(old_pkg):
-            names.add(el.get(A + "name"))
-    mapping = {n: new_pkg + n[len(old_pkg):] for n in sorted(names)}
-    for old, new in mapping.items():
-        print("rename %s -> %s" % (old, new))
+PKG_RE = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$")
 
-    def swap_quoted(text):
-        for old, new in mapping.items():
-            text = text.replace('"%s"' % old, '"%s"' % new)
-            text = text.replace(";%s\"" % old, ";%s\"" % new).replace('"%s;' % old, '"%s;' % new)
-        return text
 
-    write(os.path.join(work, "AndroidManifest.xml"), swap_quoted(manifest))
-    files = glob.glob(os.path.join(work, "res", "xml*", "*.xml"))
+def rename_package(work, old_pkg, new_pkg):
+    """Give the app its own id so it installs beside a normal Kodi.
+
+    Kodi's code finds its own Java parts both by its built-in name
+    (org.xbmc.kodi) and by the app id, so the two must stay the same. The
+    Java parts are moved to the new id, and the name is swapped inside
+    Kodi's native libraries too. The new id has the same length as Kodi's,
+    so the libraries keep their exact layout."""
+    if not PKG_RE.match(new_pkg) or len(new_pkg) != len(old_pkg):
+        raise SystemExit("app id %r must be a valid id of %d characters, like %r"
+                         % (new_pkg, len(old_pkg), old_pkg))
+    old_dir, new_dir = old_pkg.replace(".", "/"), new_pkg.replace(".", "/")
+    pairs = [(old_pkg, new_pkg), (old_dir, new_dir)]
+
+    # Java parts: move the folders, then fix every reference
+    moved = 0
+    for root in glob.glob(os.path.join(work, "smali*")):
+        src = os.path.join(root, old_dir)
+        if not os.path.isdir(src):
+            continue
+        dst = os.path.join(root, new_dir)
+        for path in glob.glob(os.path.join(src, "**", "*"), recursive=True):
+            if os.path.isfile(path):
+                target = os.path.join(dst, os.path.relpath(path, src))
+                os.makedirs(os.path.dirname(target), exist_ok=True)
+                shutil.move(path, target)
+                moved += 1
+        shutil.rmtree(src)
+        parent = os.path.dirname(src)
+        while parent != root and not os.listdir(parent):
+            os.rmdir(parent)
+            parent = os.path.dirname(parent)
+    print("Java parts moved to %s: %d" % (new_pkg, moved))
+
+    files = [os.path.join(work, "AndroidManifest.xml")]
+    files += glob.glob(os.path.join(work, "res", "**", "*.xml"), recursive=True)
     files += glob.glob(os.path.join(work, "smali*", "**", "*.smali"), recursive=True)
     touched = 0
     for path in files:
         text = read(path)
-        new = swap_quoted(text)
-        # content://org.xbmc.kodi.media/... style strings inside code
-        for old, newname in mapping.items():
-            new = new.replace('"content://%s' % old, '"content://%s' % newname)
+        new = text
+        for old, rep in pairs:
+            new = new.replace(old, rep)
         if new != text:
             write(path, new)
             touched += 1
-    print("files with renamed ids: %d" % touched)
+    print("files with the app id changed: %d" % touched)
 
-    yml = os.path.join(work, "apktool.yml")
-    text = read(yml)
-    text, n = re.subn(r"renameManifestPackage:.*", "renameManifestPackage: %s" % new_pkg, text)
-    if not n:
-        # Newer apktool 2.x leaves empty settings out of apktool.yml.
-        text, n = re.subn(r"^packageInfo:\n", "packageInfo:\n  renameManifestPackage: %s\n" % new_pkg,
-                          text, count=1, flags=re.M)
-    if not n:
-        print(text)
-        raise SystemExit("apktool.yml has no packageInfo section (apktool 2.x is needed)")
-    write(yml, text)
+    # native libraries
+    libs = glob.glob(os.path.join(work, "lib", "**", "*.so"), recursive=True)
+    if not libs:
+        raise SystemExit("no native libraries found in the APK")
+    for path in libs:
+        with open(path, "rb") as f:
+            data = f.read()
+        if (b"Java_" + old_pkg.replace(".", "_").encode()) in data:
+            # names of this kind are looked up by a hash and can't be swapped
+            raise SystemExit("%s links Java by name; this way of renaming won't work"
+                             % os.path.basename(path))
+        count = 0
+        for old, rep in pairs:
+            count += data.count(old.encode())
+            data = data.replace(old.encode(), rep.encode())
+        if count:
+            with open(path, "wb") as f:
+                f.write(data)
+            print("%s: app id changed in %d places" % (os.path.relpath(path, work), count))
 
-
-# ------------------------------------------------- classes named by app id
-
-# Kodi's own code finds a few of its Java classes by adding a class name to
-# the app id (for example "<app id>.XBMCBroadcastReceiver"). The classes keep
-# their org.xbmc.kodi names, so each one gets a small class under the new app
-# id that simply extends Kodi's; without it the app closes on start.
-CLASSES_BY_APP_ID = ["XBMCBroadcastReceiver"]
-
-
-def add_app_id_classes(work, old_pkg, new_pkg):
-    old_dir = old_pkg.replace(".", "/")
-    new_dir = new_pkg.replace(".", "/")
-    for name in CLASSES_BY_APP_ID:
-        found = glob.glob(os.path.join(work, "smali*", old_dir, name + ".smali"))
-        if not found:
-            raise SystemExit("Kodi class %s.%s not found" % (old_pkg, name))
-        parent_path = found[0]
-        parent = read(parent_path)
-        head = parent.splitlines()[0]
-        if " final " in head:
-            write(parent_path, parent.replace(head, head.replace(" final ", " "), 1))
-        if "constructor <init>()V" not in parent:
-            raise SystemExit("Kodi class %s.%s has no plain constructor" % (old_pkg, name))
-        smali_root = parent_path[: parent_path.index(old_dir)]
-        out = os.path.join(smali_root, new_dir, name + ".smali")
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-        write(out, "\n".join([
-            ".class public L%s/%s;" % (new_dir, name),
-            ".super L%s/%s;" % (old_dir, name),
-            "",
-            "",
-            ".method public constructor <init>()V",
-            "    .registers 1",
-            "",
-            "    invoke-direct {p0}, L%s/%s;-><init>()V" % (old_dir, name),
-            "",
-            "    return-void",
-            ".end method",
-            ""]))
-        print("added %s.%s (extends %s.%s)" % (new_pkg, name, old_pkg, name))
+    manifest = read(os.path.join(work, "AndroidManifest.xml"))
+    if ET.fromstring(manifest).get("package") != new_pkg:
+        raise SystemExit("manifest does not carry the new app id")
 
 
 # ---------------------------------------------------------------- name in code
@@ -143,21 +128,17 @@ def add_app_id_classes(work, old_pkg, new_pkg):
 CONST_STRING = re.compile(r'^(\s*const-string(?:/jumbo)? [vp]\d+, )"(.*)"$')
 
 
-def rename_in_code(work, old_pkg, new_pkg, name):
+def rename_in_code(work, pkg, name):
     """Messages Kodi's Android screens show, such as "Starting Kodi...",
     are written into its code. Swap the name in those text strings only."""
     changed = set()
-    for path in glob.glob(os.path.join(work, "smali*", old_pkg.replace(".", "/"), "**", "*.smali"),
+    for path in glob.glob(os.path.join(work, "smali*", pkg.replace(".", "/"), "**", "*.smali"),
                           recursive=True):
         lines = read(path).split("\n")
         hit = False
         for i, line in enumerate(lines):
             m = CONST_STRING.match(line)
-            if m and "ComponentInfo{%s/" % old_pkg in m.group(2):
-                # Kodi's "already running?" check names the app id
-                lines[i] = line.replace("{%s/" % old_pkg, "{%s/" % new_pkg)
-                hit = True
-            elif m and kodi_brand.KODI_WORD.search(m.group(2)):
+            if m and kodi_brand.KODI_WORD.search(m.group(2)):
                 text = kodi_brand.KODI_WORD.sub(name, m.group(2))
                 lines[i] = '%s"%s"' % (m.group(1), text)
                 changed.add(text)
@@ -297,7 +278,8 @@ def main():
     p.add_argument("--build-tools", required=True, help="Android SDK build-tools folder")
     p.add_argument("--keystore", required=True)
     p.add_argument("--key-alias", default="andrcooks")
-    p.add_argument("--package", default="com.andrcooks.tv")
+    p.add_argument("--package", default="com.andrcooks",
+                   help="app id, the same length as Kodi's (13 characters)")
     p.add_argument("--name", default="ANDRCOOKS")
     p.add_argument("--work", default="build/apk-work")
     p.add_argument("--out", required=True)
@@ -310,10 +292,9 @@ def main():
     manifest = read(os.path.join(a.work, "AndroidManifest.xml"))
     old_pkg = ET.fromstring(manifest).get("package")
     print("Kodi app id: %s -> %s" % (old_pkg, a.package))
-    rename_ids(a.work, manifest, old_pkg, a.package)
-    add_app_id_classes(a.work, old_pkg, a.package)
+    rename_package(a.work, old_pkg, a.package)
     rename_app(a.work, a.name)
-    rename_in_code(a.work, old_pkg, a.package, a.name)
+    rename_in_code(a.work, a.package, a.name)
     brand_artwork(a.work, a.art)
 
     assets = os.path.join(a.work, "assets")
