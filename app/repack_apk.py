@@ -96,6 +96,79 @@ def rename_ids(work, manifest, old_pkg, new_pkg):
     write(yml, text)
 
 
+# ------------------------------------------------- classes named by app id
+
+# Kodi's own code finds a few of its Java classes by adding a class name to
+# the app id (for example "<app id>.XBMCBroadcastReceiver"). The classes keep
+# their org.xbmc.kodi names, so each one gets a small class under the new app
+# id that simply extends Kodi's; without it the app closes on start.
+CLASSES_BY_APP_ID = ["XBMCBroadcastReceiver"]
+
+
+def add_app_id_classes(work, old_pkg, new_pkg):
+    old_dir = old_pkg.replace(".", "/")
+    new_dir = new_pkg.replace(".", "/")
+    for name in CLASSES_BY_APP_ID:
+        found = glob.glob(os.path.join(work, "smali*", old_dir, name + ".smali"))
+        if not found:
+            raise SystemExit("Kodi class %s.%s not found" % (old_pkg, name))
+        parent_path = found[0]
+        parent = read(parent_path)
+        head = parent.splitlines()[0]
+        if " final " in head:
+            write(parent_path, parent.replace(head, head.replace(" final ", " "), 1))
+        if "constructor <init>()V" not in parent:
+            raise SystemExit("Kodi class %s.%s has no plain constructor" % (old_pkg, name))
+        smali_root = parent_path[: parent_path.index(old_dir)]
+        out = os.path.join(smali_root, new_dir, name + ".smali")
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        write(out, "\n".join([
+            ".class public L%s/%s;" % (new_dir, name),
+            ".super L%s/%s;" % (old_dir, name),
+            "",
+            "",
+            ".method public constructor <init>()V",
+            "    .registers 1",
+            "",
+            "    invoke-direct {p0}, L%s/%s;-><init>()V" % (old_dir, name),
+            "",
+            "    return-void",
+            ".end method",
+            ""]))
+        print("added %s.%s (extends %s.%s)" % (new_pkg, name, old_pkg, name))
+
+
+# ---------------------------------------------------------------- name in code
+
+CONST_STRING = re.compile(r'^(\s*const-string(?:/jumbo)? [vp]\d+, )"(.*)"$')
+
+
+def rename_in_code(work, old_pkg, new_pkg, name):
+    """Messages Kodi's Android screens show, such as "Starting Kodi...",
+    are written into its code. Swap the name in those text strings only."""
+    changed = set()
+    for path in glob.glob(os.path.join(work, "smali*", old_pkg.replace(".", "/"), "**", "*.smali"),
+                          recursive=True):
+        lines = read(path).split("\n")
+        hit = False
+        for i, line in enumerate(lines):
+            m = CONST_STRING.match(line)
+            if m and "ComponentInfo{%s/" % old_pkg in m.group(2):
+                # Kodi's "already running?" check names the app id
+                lines[i] = line.replace("{%s/" % old_pkg, "{%s/" % new_pkg)
+                hit = True
+            elif m and kodi_brand.KODI_WORD.search(m.group(2)):
+                text = kodi_brand.KODI_WORD.sub(name, m.group(2))
+                lines[i] = '%s"%s"' % (m.group(1), text)
+                changed.add(text)
+                hit = True
+        if hit:
+            write(path, "\n".join(lines))
+    for text in sorted(changed):
+        print("app text: %s" % text[:100])
+    print("app text strings renamed: %d" % len(changed))
+
+
 # ---------------------------------------------------------------- name
 
 def rename_app(work, name):
@@ -238,7 +311,9 @@ def main():
     old_pkg = ET.fromstring(manifest).get("package")
     print("Kodi app id: %s -> %s" % (old_pkg, a.package))
     rename_ids(a.work, manifest, old_pkg, a.package)
+    add_app_id_classes(a.work, old_pkg, a.package)
     rename_app(a.work, a.name)
+    rename_in_code(a.work, old_pkg, a.package, a.name)
     brand_artwork(a.work, a.art)
 
     assets = os.path.join(a.work, "assets")

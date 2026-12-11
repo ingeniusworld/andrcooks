@@ -116,3 +116,43 @@ jobs:
           for f in build/tail.part.*; do
             python3 -c "import sys;t=open(sys.argv[1]).read();print('::notice title=Build log::'+t.replace('%','%25').replace('\r','').replace('\n','%0A'))" "$f"
           done
+
+  device:
+    name: Start on Android
+    needs: android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: ANDRCOOKS-*-arm64-v8a
+          path: build/apk
+          merge-multiple: true
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      # Android 11 emulator images run Arm apps, so this opens the same
+      # arm64-v8a file that phones install.
+      - name: Install and open the app
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          disk-size: 6000M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash app/device_check.sh "$(ls build/apk/*.apk | head -1)"
+
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: device-check
+          path: build/device
+          retention-days: 14
