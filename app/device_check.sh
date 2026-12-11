@@ -44,7 +44,10 @@ adb shell cat "$LOGDIR/kodi.log" > "$OUT/app.log" 2>/dev/null || true
 
 echo "Running after ~4 minutes: $ALIVE" | note "Result"
 sort -u "$OUT/screen_text.txt" 2>/dev/null | head -40 | note "Text seen on screen"
-grep -nE 'FATAL EXCEPTION|AndroidRuntime|Fatal signal|ClassNotFound|NoClassDefFound|UnsatisfiedLink|Abort message|backtrace:|#0[0-9] pc' "$OUT/logcat.txt" | head -60 | note "Crash lines"
+# the reason for a crash, without the long stack dumps
+grep -E " F |E AndroidRuntime|Abort message|JNI DETECTED|ClassNotFound|NoSuchMethod|UnsatisfiedLink" "$OUT/logcat.txt" \
+  | grep -vE "native: #|  at |- (locked|waiting|sleeping)|\| (group|sCount|state|stack)=|^.{30,60}runtime.cc:[0-9]+\]   *$" \
+  | head -50 | cut -c1-500 | note "Crash reason"
 grep -nE "$PKG|org\.xbmc\.kodi" "$OUT/logcat.txt" | grep -vE 'Watchdog|PackageManager.*scan' | tail -60 | note "App lines"
 if [ -s "$OUT/app.log" ]; then
   grep -nE 'ERROR|Loading skin|skin\.andrcooks|plugin\.video\.andrcooks|ANDRCOOKS|startup|Starting' "$OUT/app.log" | head -80 | note "App log"
