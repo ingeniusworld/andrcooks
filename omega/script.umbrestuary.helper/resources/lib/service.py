@@ -40,7 +40,7 @@ class RatingsService(xbmc.Monitor):
             ):
                 self.waitForAbort(2)
                 continue
-            if xbmc.getSkinDir() != "skin.umbrestuary":
+            if xbmc.getSkinDir() not in ("skin.umbrestuary", "skin.andrcooks"):
                 self.waitForAbort(15)
                 continue
             api_key = self.get_infolabel("Skin.String(omdb_api_key)")
