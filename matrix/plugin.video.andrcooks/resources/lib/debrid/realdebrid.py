@@ -5,6 +5,7 @@
 
 import re
 import requests
+import time
 from threading import Semaphore
 _rd_magnet_semaphore = Semaphore(3)
 from requests.adapters import HTTPAdapter
@@ -138,9 +139,15 @@ class RealDebrid:
 		control.sleep(self.auth_step*1000)
 		url = 'client_id=%s&code=%s' % (self.client_ID, self.device_code)
 		url = oauth_base_url + credentials_url % url
-		response = session.get(url)
-		if 'error' in response.text:
-			return #
+		try:
+			response = session.get(url, timeout=15)
+		except:
+			# A dropped or slow connection, for example while the app is in the background
+			# and the code is being entered in a browser, must not end the sign-in: keep checking.
+			log_utils.error('Real-Debrid sign-in check failed, trying again: ')
+			return
+		if response.status_code != 200 or 'error' in response.text:
+			return # not approved yet, or a passing server error: keep checking
 		else:
 			try:
 				response = response.json()
@@ -149,6 +156,8 @@ class RealDebrid:
 				self.secret = response['client_secret']
 			except:
 				log_utils.error()
+				self.auth_failed = True
+				self.progressDialog.close()
 				control.okDialog(title='default', message=40019)
 				if fromSettings == 1:
 					control.openSettings('6.5', 'plugin.video.andrcooks')
@@ -159,7 +168,12 @@ class RealDebrid:
 		self.client_ID = 'X245A4XAIBGVM'
 		url = 'client_id=%s&new_credentials=yes' % self.client_ID
 		url = oauth_base_url + device_code_url % url
-		response = session.get(url).json()
+		try:
+			response = session.get(url, timeout=15).json()
+		except:
+			log_utils.error()
+			control.okDialog(title='default', message=40019)
+			return
 		line = '%s\n%s\n%s'
 		if control.setting('dialogs.useumbrelladialog') == 'true':
 			from resources.lib.modules import tools
@@ -174,12 +188,30 @@ class RealDebrid:
 		self.auth_timeout = int(response['expires_in'])
 		self.auth_step = int(response['interval'])
 		self.device_code = response['device_code']
-		while self.secret == '':
-			if self.progressDialog.iscanceled():
-				self.progressDialog.close()
-				break
-			self.auth_loop(fromSettings=fromSettings)
-		if self.secret: self.get_token(fromSettings=fromSettings)
+		self.auth_failed = False
+		deadline = time.time() + self.auth_timeout
+		try:
+			while self.secret == '':
+				if self.progressDialog.iscanceled():
+					self.progressDialog.close()
+					break
+				if self.auth_failed: break
+				if time.time() > deadline:
+					# The code has expired: close the box instead of leaving it open.
+					self.progressDialog.close()
+					control.okDialog(title='default', message=40019)
+					if fromSettings == 1:
+						control.openSettings('6.5', 'plugin.video.andrcooks')
+					break
+				self.auth_loop(fromSettings=fromSettings)
+		except:
+			log_utils.error()
+			self.progressDialog.close()
+			control.okDialog(title='default', message=40019)
+			return
+		if self.secret:
+			ok = self.get_token(fromSettings=fromSettings)[0]
+			if not ok: control.notification(message=40019, icon=rd_icon)
 
 	def account_info(self):
 		return self._get('user')
@@ -792,7 +824,7 @@ class RealDebrid:
 		try:
 			url = oauth_base_url + 'token'
 			postData = {'client_id': self.client_ID, 'client_secret': self.secret, 'code': self.device_code, 'grant_type': 'http://oauth.net/grant_type/device/1.0'}
-			response = session.post(url, data=postData)
+			response = session.post(url, data=postData, timeout=15)
 			# log_utils.log('Authorizing Real Debrid Result: | %s |' % response, level=log_utils.LOGDEBUG)
 			if '[204]' in str(response): return False, str(response)
 			if 'Temporarily Down For Maintenance' in response.text:
