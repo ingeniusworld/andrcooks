@@ -14,7 +14,7 @@ def get(file):
 	f = open(helpFile, 'r', encoding='utf-8', errors='ignore')
 	text = f.read()
 	f.close()
-	heading = '[B]ANDRCOOKS -  v%s - %s[/B]' % (umbrella_version, file)
+	heading = '[B]Umbrella -  v%s - %s[/B]' % (umbrella_version, file)
 	windows = TextViewerXML('textviewer.xml', umbrella_path, heading=heading, text=text)
 	windows.run()
 	del windows
