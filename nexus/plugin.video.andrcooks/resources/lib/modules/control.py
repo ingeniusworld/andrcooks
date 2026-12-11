@@ -862,6 +862,14 @@ def syncAccounts():
 				setSetting(key + '.display', '[COLOR=FFFF3030]FFFF3030[/COLOR]')
 			homeWindow.setProperty('umbrella.updateSettings', 'true')
 			setSetting('andrcooks.redTheme', 'true')
+		if setting('andrcooks.cocoOn') != 'true':
+			# One-time switch to CocoScrapers as the external provider, on by default.
+			homeWindow.setProperty('umbrella.updateSettings', 'false')
+			setSetting('provider.external.enabled', 'true')
+			setSetting('external_provider.name', 'cocoscrapers')
+			homeWindow.setProperty('umbrella.updateSettings', 'true')
+			setSetting('external_provider.module', 'script.module.cocoscrapers')
+			setSetting('andrcooks.cocoOn', 'true')
 		if setting('umbrella.externalWarning') != 'true':
 			setSetting('umbrella.externalWarning', 'true')
 			from resources.help import help
@@ -927,6 +935,10 @@ def checkModules():
 	if setting('provider.external.enabled') == 'false':
 		setSetting('external_provider.name', '')
 		setSetting('external_provider.module', '')
+	elif not setting('external_provider.module') and condVisibility('System.HasAddon(script.module.cocoscrapers)'):
+		# External providers are on but none is chosen: use CocoScrapers.
+		setSetting('external_provider.name', 'cocoscrapers')
+		setSetting('external_provider.module', 'script.module.cocoscrapers')
 
 def backToMain(folder):
 	if folder == 'movies':

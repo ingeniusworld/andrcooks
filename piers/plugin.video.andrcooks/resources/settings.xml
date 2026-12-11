@@ -7624,6 +7624,16 @@
 					</dependencies>
 					<control type="toggle"/>
 				</setting>
+				<setting id="andrcooks.cocoOn" type="boolean" label="co" help="">
+					<level>0</level>
+					<default>false</default>
+					<dependencies>
+						<dependency type="visible">
+							<condition on="property" name="InfoBool">false</condition>
+						</dependency>
+					</dependencies>
+					<control type="toggle"/>
+				</setting>
 				<setting id="umbrella.externalWarning" type="boolean" label="ew" help="">
 					<level>0</level>
 					<default>false</default>
