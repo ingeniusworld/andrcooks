@@ -1,12 +1,12 @@
-# Umbrella - A Video Plugin for Kodi
+# ANDRCOOKS - A Video Plugin for Kodi
 
-Welcome to the umbrellaplug.github.io
+ANDRCOOKS is a rebranded build of [Umbrella](https://github.com/umbrellaplug/umbrellaplug.github.io) by the Umbrella developers, distributed under the GNU General Public License v3 (see `LICENSE.txt` inside each add-on folder). Full credit for the original add-on goes to the Umbrella team and the contributors listed in `credit.txt`.
 
 Compatible with Kodi 19, 20, 21, and 22.
 
 ## Current Versions:
-Umbrella - 6.8.01
-Umbrella Repo - 2.2.6
+ANDRCOOKS - 6.8.04
+ANDRCOOKS Repo - 1.0.0
 
 ## Installation Instructions:
 From Kodi:
@@ -14,17 +14,19 @@ System > File Manager > Select Add Source
 
 For "Enter the paths or browse for the media locations" select "None" and input:
 
-**https://umbrellaplug.github.io**
+**https://ingeniusworld.github.io/umbrellaplug.github.io/**
 
-Then Select Done. For "Enter a name for this media source" input "Umbrella" or whatever you would like to name the source.
+(This address works once GitHub Pages is turned on for this repository. Without it, download `repository.andrcooks-1.0.0.zip` from this repository and use Install from Zip File.)
+
+Then Select Done. For "Enter a name for this media source" input "ANDRCOOKS" or whatever you would like to name the source.
 Click Ok.
 
 From the Kodi Homescreen select "Add-ons".
 At the top on the left hand side select the box icon under "Add-ons" (Add-on Browser).
 
-Install the Umbrella repository by clicking on Install from Zip File then "Umbrella" then repository.umbrella-x-x-x.zip and waiting for the repository installed icon to appear in the top right corner.
+Install the ANDRCOOKS repository by clicking on Install from Zip File then "ANDRCOOKS" then repository.andrcooks-x.x.x.zip and waiting for the repository installed icon to appear in the top right corner.
 
-Select "Install From Repository" then Umbrella Repo then Video Add-ons then Umbrella. Click on Install and wait for the Add-on Enabled Notification.
+Select "Install From Repository" then ANDRCOOKS Repository then Video Add-ons then ANDRCOOKS. Click on Install and wait for the Add-on Enabled Notification.
 
 ## Setup Instructions
 
@@ -46,23 +48,5 @@ Currently Supported Other Providers:
 
 **The plugin will not work without at least 1 of these types of accounts**
 
-## Issues
-Please do not mention any other addons in issues.
-
-## Logs
-Information about what how to set up logging and what is needed can be found here:
-https://github.com/umbrellaplug/umbrellaplug.github.io/discussions/649
-
-## FAQ
-
-**Q:** After setting up, I'm getting "No Sources Found"
-
-**A:** Umbrella only searches your cloud from Providers you have entered. For additional sources, external providers can be installed. Umbrella does not offer support for any external providers.
-
-
-**Q:** Do you take feature requests?
-
-**A:** Some yes. Open an issue and use the feature request template.
-
-
-[Setup Instructions](https://github.com/umbrellaplug/umbrellaplug.github.io/wiki#setup-instructions)
+## Credits
+Based on Umbrella: https://github.com/umbrellaplug/umbrellaplug.github.io
