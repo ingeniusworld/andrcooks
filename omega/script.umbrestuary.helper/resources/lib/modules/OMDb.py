@@ -14,7 +14,7 @@ settings_path = xbmcvfs.translatePath(
 ratings_database_path = xbmcvfs.translatePath(
     "special://profile/addon_data/script.umbrestuary.helper/ratings_cache.db"
 )
-IMAGE_PATH = "special://home/addons/skin.umbrestuary/resources/rating_images/"
+IMAGE_PATH = "special://skin/resources/rating_images/"
 
 
 def make_session(url="https://"):

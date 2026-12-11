@@ -80,7 +80,7 @@ def _view_request_matches():
 
 
 # Poster views that show each cover with its title (InfoWall in Estuary-based skins).
-POSTER_VIEWS = {'skin.estuary': 54, 'skin.umbrestuary': 54}
+POSTER_VIEWS = {'skin.estuary': 54, 'skin.umbrestuary': 54, 'skin.andrcooks': 54}
 POSTER_CONTENT = ('movies', 'tvshows', 'seasons')
 
 

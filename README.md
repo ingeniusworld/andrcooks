@@ -5,8 +5,9 @@ ANDRCOOKS is a rebranded build of [Umbrella](https://github.com/umbrellaplug/umb
 Compatible with Kodi 19, 20, 21, and 22.
 
 ## Current Versions:
-ANDRCOOKS - 6.8.05
+ANDRCOOKS - 6.8.06
 ANDRCOOKS Repo - 1.0.1
+ANDRCOOKS Skin - 1.0.0 (Kodi 20 and 21)
 
 ## Installation Instructions:
 From Kodi:
@@ -27,6 +28,11 @@ At the top on the left hand side select the box icon under "Add-ons" (Add-on Bro
 Install the ANDRCOOKS repository by clicking on Install from Zip File then "ANDRCOOKS" then repository.andrcooks-x.x.x.zip and waiting for the repository installed icon to appear in the top right corner.
 
 Select "Install From Repository" then ANDRCOOKS Repository then Video Add-ons then ANDRCOOKS. Click on Install and wait for the Add-on Enabled Notification.
+
+## ANDRCOOKS Skin (optional)
+On Kodi 20 or 21, select "Install From Repository" then ANDRCOOKS Repository then Look and feel then Skin then ANDRCOOKS, and say Yes when Kodi asks to switch skins. You can switch back any time under Settings > Interface > Skin.
+
+The ANDRCOOKS skin is based on Umbrestuary by Ivar Brandt, a modified version of the Estuary skin, with a red theme and the ANDRCOOKS logo.
 
 ## Setup Instructions
 
@@ -50,3 +56,4 @@ Currently Supported Other Providers:
 
 ## Credits
 Based on Umbrella: https://github.com/umbrellaplug/umbrellaplug.github.io
+Skin based on Umbrestuary by Ivar Brandt and Estuary by Team Kodi
