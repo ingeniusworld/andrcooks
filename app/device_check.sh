@@ -65,12 +65,21 @@ grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" \
   | grep -E "Loading skin|andrcooks\.autostart|Activating window ID: 10025|skin\.andrcooks|lookandfeel|plugin\.video\.andrcooks|repository\.andrcooks|cocoscrapers.*(Starting|Finished)|error <general>: .*andrcooks" \
   | cut -c1-300 | head -40 | note "Skin and add-ons"
 # small copies of the start-up pictures, printed so they can be read from the job log
-if [ -d "$OUT/shots" ] && command -v ffmpeg >/dev/null; then
-  echo "== $LABEL start-up pictures"
-  for f in "$OUT"/shots/*.png; do
-    ffmpeg -loglevel error -y -i "$f" -vf scale=400:-2 -q:v 9 "${f%.png}.jpg" && \
-      echo "SHOT $(basename "${f%.png}") $(base64 -w0 "${f%.png}.jpg")"
-  done
+if [ -d "$OUT/shots" ]; then
+  echo "== $LABEL start-up pictures: $(ls "$OUT/shots" | wc -l)"
+  python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet --user pillow >/dev/null 2>&1 || python3 -m pip install --quiet --break-system-packages --user pillow >/dev/null 2>&1 || true
+  python3 - "$OUT/shots" <<'PY' || echo "pictures could not be printed"
+import base64, glob, io, os, sys
+from PIL import Image
+for f in sorted(glob.glob(os.path.join(sys.argv[1], "*.png"))):
+    try:
+        im = Image.open(f).convert("RGB")
+    except Exception as e:
+        print("SHOTERR", os.path.basename(f), e); continue
+    im.thumbnail((420, 420))
+    b = io.BytesIO(); im.save(b, "JPEG", quality=55)
+    print("SHOT", os.path.basename(f)[:-4], base64.b64encode(b.getvalue()).decode())
+PY
 fi
 # whether the start-up add-on opened ANDRCOOKS (printed in full, not as a notice)
 echo "== $LABEL start-up messages"
