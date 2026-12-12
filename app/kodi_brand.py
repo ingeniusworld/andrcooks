@@ -16,6 +16,7 @@ What this does:
 Used by repack_apk.py (Android) and by the desktop check in the README.
 """
 import argparse
+import glob
 import os
 import re
 import shutil
@@ -76,40 +77,106 @@ def change_settings(tree, skin=DEFAULT_SKIN):
         text = f.read()
     text = set_setting_default(text, "lookandfeel.skin", skin)
     text = set_setting_default(text, "addons.updatemode", "1")
+    # The name the device shows in system info and on the network (Kodi by default).
+    text = set_setting_default(text, "services.devicename", "ANDRCOOKS")
     with open(path, "w", encoding="utf-8") as f:
         f.write(text)
 
 
-KODI_WORD = re.compile(r"\bKodi\b")
+KODI_WORD = re.compile(r"\b(Kodi|KODI)\b(?!\.[a-z])")  # not web addresses like Kodi.tv
+
+# Add-ons left out of the app: the version check only tells people to update
+# Kodi, which does not apply to the ANDRCOOKS app.
+DROPPED_ADDONS = ["service.xbmc.versioncheck"]
+
+
+def _rename_po(po, app_name):
+    """Replace Kodi in the quoted text of msgid/msgstr lines. Ids, links and
+    lowercase kodi (as in kodi.tv) stay as they are."""
+    with open(po, encoding="utf-8") as f:
+        lines = f.readlines()
+    out, changed, in_body = [], False, False
+    for line in lines:
+        in_body = in_body or line.startswith("msgctxt ")  # skip the file header
+        if in_body and line.startswith(("msgid ", "msgstr ", '"')) and KODI_WORD.search(line):
+            new = KODI_WORD.sub(app_name, line)
+            changed = changed or new != line
+            line = new
+        out.append(line)
+    if changed:
+        with open(po, "w", encoding="utf-8") as f:
+            f.writelines(out)
+    return changed
 
 
 def rename_in_strings(tree, app_name):
-    """Replace the word Kodi in every language's interface text.
-    Only the quoted text of msgid/msgstr lines is touched; ids, links and
-    lowercase kodi (as in kodi.tv) stay as they are."""
+    """Replace the word Kodi in the interface text of Kodi and of every
+    add-on in the app, in every language."""
     changed_files = 0
     addons = os.path.join(tree, "addons")
-    for name in os.listdir(addons):
-        if not name.startswith("resource.language."):
-            continue
-        po = os.path.join(addons, name, "resources", "strings.po")
-        if not os.path.isfile(po):
-            continue
-        with open(po, encoding="utf-8") as f:
-            lines = f.readlines()
-        out, changed, in_body = [], False, False
-        for line in lines:
-            in_body = in_body or line.startswith("msgctxt ")  # skip the file header
-            if in_body and line.startswith(("msgid ", "msgstr ", '"')) and "Kodi" in line:
-                new = KODI_WORD.sub(app_name, line)
-                changed = changed or new != line
-                line = new
-            out.append(line)
-        if changed:
-            with open(po, "w", encoding="utf-8") as f:
-                f.writelines(out)
-            changed_files += 1
+    for po in glob.glob(os.path.join(addons, "*", "**", "strings.po"), recursive=True):
+        changed_files += _rename_po(po, app_name)
     return changed_files
+
+
+ADDON_TEXT = re.compile(r'(<(summary|description|disclaimer)\b[^>]*>)(.*?)(</\2>)', re.S)
+ADDON_NAME = re.compile(r'(<addon\b[^>]*?\bname=")([^"]*)(")')
+
+
+def rename_addon_text(tree, app_name):
+    """Replace Kodi in add-on names, summaries and descriptions that show in
+    the add-on browser. Ids, versions and links are left alone."""
+    changed = 0
+    for path in glob.glob(os.path.join(tree, "addons", "*", "addon.xml")):
+        with open(path, encoding="utf-8") as f:
+            text = f.read()
+        new = ADDON_TEXT.sub(lambda m: m.group(1) + KODI_WORD.sub(app_name, m.group(3)) + m.group(4), text)
+        new = ADDON_NAME.sub(lambda m: m.group(1) + KODI_WORD.sub(app_name, m.group(2)) + m.group(3), new, count=1)
+        if new != text:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(new)
+            changed += 1
+    return changed
+
+
+# Kodi's own add-on repository, described without the Kodi name.
+OFFICIAL_REPO = "repository.xbmc.org"
+OFFICIAL_REPO_TEXT = {
+    "name": "Official add-on repository",
+    "summary": "Install add-ons from the official add-on repository",
+    "description": "Download and install add-ons from the official add-on repository.",
+}
+
+
+def rename_official_repo(tree):
+    path = os.path.join(tree, "addons", OFFICIAL_REPO, "addon.xml")
+    if not os.path.isfile(path):
+        return False
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    text = ADDON_NAME.sub(lambda m: m.group(1) + OFFICIAL_REPO_TEXT["name"] + m.group(3), text, count=1)
+    for tag in ("summary", "description"):
+        text = re.sub(r'(<%s\b[^>]*lang="en(_GB)?"[^>]*>)(.*?)(</%s>)' % (tag, tag),
+                      lambda m: m.group(1) + OFFICIAL_REPO_TEXT[tag] + m.group(4), text, flags=re.S)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return True
+
+
+def drop_addons(tree):
+    dropped = []
+    manifest = os.path.join(tree, "system", "addon-manifest.xml")
+    with open(manifest, encoding="utf-8") as f:
+        text = f.read()
+    for addon_id in DROPPED_ADDONS:
+        folder = os.path.join(tree, "addons", addon_id)
+        if os.path.isdir(folder):
+            shutil.rmtree(folder)
+            dropped.append(addon_id)
+        text = re.sub(r"\s*<addon\b[^>]*>\s*%s\s*</addon>" % re.escape(addon_id), "", text)
+    with open(manifest, "w", encoding="utf-8") as f:
+        f.write(text)
+    return dropped
 
 
 def replace_media(tree, art_dir):
@@ -150,11 +217,16 @@ def brand_tree(tree, addons_src, art_dir, app_name="ANDRCOOKS", skin=DEFAULT_SKI
     added = add_to_manifest(tree, ids)
     change_settings(tree, skin)
     n_po = rename_in_strings(tree, app_name)
+    rename_official_repo(tree)
+    n_xml = rename_addon_text(tree, app_name)
+    dropped = drop_addons(tree)
     media = replace_media(tree, art_dir)
     print("add-ons preloaded: %s" % ", ".join(ids))
     print("added to addon-manifest.xml: %s" % ", ".join(added))
     print("default skin: %s; add-on updates from any repository" % skin)
     print("language files renamed: %d" % n_po)
+    print("add-on descriptions renamed: %d" % n_xml)
+    print("left out of the app: %s" % (", ".join(dropped) or "none"))
     print("media replaced: %s" % ", ".join(media))
     return ids
 

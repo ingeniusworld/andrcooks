@@ -60,8 +60,10 @@ that change the app.
    the ANDRCOOKS add-on once the home screen is ready; Back leads to the home
    screen, and it can be turned off in its settings), makes the ANDRCOOKS skin
    the default, lets add-ons update
-   from the ANDRCOOKS repository and replaces the Kodi name in the interface
-   text. Then it rebuilds, aligns and signs the APK.
+   from the ANDRCOOKS repository, names the device ANDRCOOKS and replaces the
+   Kodi name in the interface text and add-on descriptions of everything in
+   the app (license files and credits are kept). Kodi's version check, which
+   only offers Kodi updates, is left out. Then it rebuilds, aligns and signs the APK.
 4. The "Start on Android" job installs the arm64 file and Kodi's own app on an
    Android 11 emulator, opens each one and reports whether it stays open.
 
