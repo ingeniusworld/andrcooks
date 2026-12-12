@@ -163,6 +163,21 @@ def rename_official_repo(tree):
     return True
 
 
+def rename_skin_setup(tree, app_name, skin=DEFAULT_SKIN):
+    """The skin's first-start note is titled with the name of the skin it was
+    based on; title it with the app's name (credits elsewhere stay)."""
+    path = os.path.join(tree, "addons", skin, "xml", "Custom_1116_StartHelp.xml")
+    if not os.path.isfile(path):
+        return False
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    new = text.replace('value="Umbrestuary Setup"', 'value="%s Setup"' % app_name)
+    if new != text:
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(new)
+    return new != text
+
+
 def drop_addons(tree):
     dropped = []
     manifest = os.path.join(tree, "system", "addon-manifest.xml")
@@ -218,6 +233,7 @@ def brand_tree(tree, addons_src, art_dir, app_name="ANDRCOOKS", skin=DEFAULT_SKI
     change_settings(tree, skin)
     n_po = rename_in_strings(tree, app_name)
     rename_official_repo(tree)
+    print("skin first-start note retitled: %s" % rename_skin_setup(tree, app_name, skin))
     n_xml = rename_addon_text(tree, app_name)
     dropped = drop_addons(tree)
     media = replace_media(tree, art_dir)
