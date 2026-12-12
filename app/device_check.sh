@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Install the ANDRCOOKS app on a running Android emulator, open it, and report
+# whether it is still running a few minutes later, with the crash and the
+# app's own log lines. Used by the "Start on Android" job of the workflow.
+#
+#   bash app/device_check.sh path/to/ANDRCOOKS.apk [app id] [label]
+set -u
+APK="$1"
+PKG="${2:-com.andrcooks}"
+LABEL="${3:-ANDRCOOKS}"
+OUT="build/device/$LABEL"
+mkdir -p "$OUT"
+
+note() {  # one GitHub notice per call, multi-line text allowed
+  python3 -c "import sys;t=sys.stdin.read()[:6000];print('::notice title='+sys.argv[1]+'::'+t.replace('%','%25').replace('\r','').replace('\n','%0A'))" "$LABEL: $1"
+}
+
+adb wait-for-device
+echo "Android $(adb shell getprop ro.build.version.release | tr -d '\r'), ABIs: $(adb shell getprop ro.product.cpu.abilist | tr -d '\r')" | note "Test phone"
+adb logcat -G 16M >/dev/null 2>&1 || true
+adb logcat -c
+# keep the whole log from the start, since Kodi writes a lot
+adb logcat > "$OUT/logcat.txt" 2>&1 &
+LOGPID=$!
+if ! adb install -r -g "$APK" > "$OUT/install.txt" 2>&1; then
+  note "Install failed" < "$OUT/install.txt"
+  exit 1
+fi
+adb shell appops set "$PKG" MANAGE_EXTERNAL_STORAGE allow >/dev/null 2>&1 || true
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+
+# First start unpacks the app and add-ons, which is slow on an emulator.
+ALIVE=no
+for i in $(seq 1 48); do
+  sleep 5
+  if adb shell pidof "$PKG" >/dev/null 2>&1; then ALIVE=yes; else ALIVE=no; fi
+  # the splash screen's message, while it shows
+  adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 &&
+    adb shell cat /sdcard/ui.xml 2>/dev/null | grep -oE 'text="[^"]+"' | sort -u >> "$OUT/screen_text.txt"
+  if [ $i -ge 12 ] && [ "$ALIVE" = no ]; then break; fi
+  # pictures of what is on screen during the first two minutes, to look for leftover Kodi branding
+  if [ "$PKG" = com.andrcooks ] && [ $i -le 30 ]; then
+    mkdir -p "$OUT/shots"
+    adb exec-out screencap -p > "$OUT/shots/$(printf %02d $i).png" 2>/dev/null || true
+  fi
+  # ANDRCOOKS's skin shows a help note on first start: press its OK once, as a person would
+  if [ $i -eq 30 ] && [ "$PKG" = com.andrcooks ]; then adb shell input keyevent KEYCODE_ENTER || true; fi
+done
+sleep 20
+if adb shell pidof "$PKG" >/dev/null 2>&1; then ALIVE=yes; else ALIVE=no; fi
+
+kill $LOGPID 2>/dev/null; sleep 1
+adb shell screencap -p /sdcard/screen.png && adb pull /sdcard/screen.png "$OUT/screen.png" >/dev/null 2>&1
+
+echo "Running after ~4 minutes: $ALIVE" | note "Result"
+sort -u "$OUT/screen_text.txt" 2>/dev/null | head -40 | note "Text seen on screen"
+# the reason for a crash, without the long stack dumps
+grep -E " F |E AndroidRuntime|Abort message|JNI DETECTED|ClassNotFound|NoSuchMethod|UnsatisfiedLink" "$OUT/logcat.txt" \
+  | grep -vE "native: #|  at |- (locked|waiting|sleeping)|\| (group|sCount|state|stack)=|^.{30,60}runtime.cc:[0-9]+\]   *$" \
+  | head -50 | cut -c1-500 | note "Crash reason"
+# Kodi's own messages go to the log under the name "Kodi"
+grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" | cut -c1-300 | tail -25 | note "App messages"
+# which skin loaded and what the add-ons did, from Kodi's own messages
+grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" \
+  | grep -E "Loading skin|andrcooks\.autostart|Activating window ID: 10025|skin\.andrcooks|lookandfeel|plugin\.video\.andrcooks|repository\.andrcooks|cocoscrapers.*(Starting|Finished)|error <general>: .*andrcooks" \
+  | cut -c1-300 | head -40 | note "Skin and add-ons"
+# small copies of the start-up pictures, printed so they can be read from the job log
+if [ -d "$OUT/shots" ]; then
+  echo "== $LABEL start-up pictures: $(ls "$OUT/shots" | wc -l)"
+  python3 -c "import PIL" 2>/dev/null || python3 -m pip install --quiet --user pillow >/dev/null 2>&1 || python3 -m pip install --quiet --break-system-packages --user pillow >/dev/null 2>&1 || true
+  python3 - "$OUT/shots" <<'PY' || echo "pictures could not be printed"
+import base64, glob, io, os, sys
+from PIL import Image
+for f in sorted(glob.glob(os.path.join(sys.argv[1], "*.png"))):
+    try:
+        im = Image.open(f).convert("RGB")
+    except Exception as e:
+        print("SHOTERR", os.path.basename(f), e); continue
+    im.thumbnail((420, 420))
+    b = io.BytesIO(); im.save(b, "JPEG", quality=55)
+    print("SHOT", os.path.basename(f)[:-4], base64.b64encode(b.getvalue()).decode())
+PY
+fi
+# whether the start-up add-on opened ANDRCOOKS (printed in full, not as a notice)
+echo "== $LABEL start-up messages"
+grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" \
+  | grep -E "andrcooks\.autostart|plugin://plugin\.video\.andrcooks|plugin\.video\.andrcooks.*(Starting|Running|Invoking|script)" \
+  | cut -c1-300 | head -40 || true
+adb uninstall "$PKG" >/dev/null 2>&1 || true
+[ "$ALIVE" = yes ]

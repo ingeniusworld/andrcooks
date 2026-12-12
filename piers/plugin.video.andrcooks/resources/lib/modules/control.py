@@ -872,8 +872,9 @@ def syncAccounts():
 			setSetting('andrcooks.cocoOn', 'true')
 		if setting('umbrella.externalWarning') != 'true':
 			setSetting('umbrella.externalWarning', 'true')
-			from resources.help import help
-			help.get('externalProviders')
+			if setting('provider.external.enabled') != 'true':  # CocoScrapers is on by default, so this note is only for people who turned it off
+				from resources.help import help
+				help.get('externalProviders')
 		if setting('context.useUmbrellaContext') == 'true':
 			homeWindow.setProperty('context.umbrella.showUmbrella', '[B][COLOR '+setting('highlight.color')+']ANDRCOOKS[/COLOR][/B] - ')
 		else:
