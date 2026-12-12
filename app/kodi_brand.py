@@ -90,7 +90,16 @@ KODI_WORD = re.compile(r"\b(Kodi|KODI)\b(?!\.[a-z])")  # not web addresses like 
 DROPPED_ADDONS = ["service.xbmc.versioncheck"]
 
 
-def _rename_po(po, app_name):
+# The ANDRCOOKS add-on, skin and skin helper came from Umbrella and
+# Umbrestuary, and some of their screens still use those names or a lowercase
+# kodi. In these add-ons those words become the app's name too.
+OWN_ADDONS = ["plugin.video.andrcooks", "skin.andrcooks", "script.umbrestuary.helper"]
+OWN_WORD = re.compile(r"\b(Kodi|KODI|kodi|Umbrella|UMBRELLA|umbrella)\b(?!\.[a-zA-Z])")
+# The add-on's choice of log file is labelled with the file names.
+LOG_LABELS = {'"kodi.log"': '"%s log"', '"kodi.Log"': '"%s log"', '"umbrella.log"': '"%s add-on log"'}
+
+
+def _rename_po(po, app_name, word=KODI_WORD, labels=None):
     """Replace Kodi in the quoted text of msgid/msgstr lines. Ids, links and
     lowercase kodi (as in kodi.tv) stay as they are."""
     with open(po, encoding="utf-8") as f:
@@ -98,8 +107,11 @@ def _rename_po(po, app_name):
     out, changed, in_body = [], False, False
     for line in lines:
         in_body = in_body or line.startswith("msgctxt ")  # skip the file header
-        if in_body and line.startswith(("msgid ", "msgstr ", '"')) and KODI_WORD.search(line):
-            new = KODI_WORD.sub(app_name, line)
+        if in_body and line.startswith(("msgid ", "msgstr ", '"')):
+            new = line
+            for old, label in (labels or {}).items():
+                new = new.replace(" " + old, " " + label % app_name)
+            new = word.sub(app_name, new)
             changed = changed or new != line
             line = new
         out.append(line)
@@ -111,12 +123,85 @@ def _rename_po(po, app_name):
 
 def rename_in_strings(tree, app_name):
     """Replace the word Kodi in the interface text of Kodi and of every
-    add-on in the app, in every language."""
+    add-on in the app, in every language; in the ANDRCOOKS add-ons also
+    Umbrella."""
     changed_files = 0
     addons = os.path.join(tree, "addons")
     for po in glob.glob(os.path.join(addons, "*", "**", "strings.po"), recursive=True):
-        changed_files += _rename_po(po, app_name)
+        own = os.path.relpath(po, addons).split(os.sep)[0] in OWN_ADDONS
+        if own:
+            changed_files += _rename_po(po, app_name, OWN_WORD, LOG_LABELS)
+        else:
+            changed_files += _rename_po(po, app_name)
     return changed_files
+
+
+# Other words a viewer can read in the ANDRCOOKS add-on, skin and skin
+# helper: dialog titles, messages, menus and the log and changelog viewers.
+# Names the add-on sends to outside services (user agents, sign-in app
+# names) and the credits stay. Each line is: add-on, files, old text, new
+# text, how many times it appears; the build stops if a count changes, so an
+# add-on update can't slip one past.
+APP_TEXT = [
+    ("plugin.video.andrcooks", "**/*.py", "[COLOR %s]Umbrella[/COLOR]", "[COLOR %s]{app}[/COLOR]", 1),
+    ("plugin.video.andrcooks", "**/*.py", "[COLOR %s]Umbrella Settings[/COLOR]", "[COLOR %s]{app} Settings[/COLOR]", 10),
+    ("plugin.video.andrcooks", "**/*.py", "heading='Umbrella'", "heading='{app}'", 3),
+    ("plugin.video.andrcooks", "**/*.py", "kwargs.get('heading','Umbrella')", "kwargs.get('heading','{app}')", 1),
+    ("plugin.video.andrcooks", "**/*.py", "'Umbrella Art'", "'{app} Art'", 1),
+    ("plugin.video.andrcooks", "**/*.py", "'Umbrella Icons'", "'{app} Icons'", 1),
+    ("plugin.video.andrcooks", "**/*.py", "'Umbrella - PunchPlay'", "'{app} - PunchPlay'", 5),
+    ("plugin.video.andrcooks", "**/*.py", "'Umbrella - Floppy'", "'{app} - Floppy'", 2),
+    ("plugin.video.andrcooks", "**/*.py", "heading='Kodi Commands'", "heading='{app} Commands'", 1),
+    ("plugin.video.andrcooks", "**/*.py", "'Quit Kodi'", "'Quit {app}'", 1),
+    ("plugin.video.andrcooks", "**/*.py", "folderName='Umbrella'", "folderName='{app}'", 2),
+    ("plugin.video.andrcooks", "**/*.py", "'[B]%s -  v%s - ChangeLog[/B]' % (name, addon_version)",
+     "'[B]%s -  v%s - ChangeLog[/B]' % ('{app}', addon_version)", 1),
+    ("plugin.video.andrcooks", "**/*.py", "heading = '[B]%s -  LogFile[/B]' % name",
+     "heading = '[B]%s -  LogFile[/B]' % ('{app}' if name.lower() == 'kodi' else '{app} Add-on')", 1),
+    ("plugin.video.andrcooks", "**/*.py", "re-authorize in Umbrella settings", "re-authorize in {app} settings", 1),
+    ("plugin.video.andrcooks", "**/*.py", "Umbrella cannot complete a 2FA login", "{app} cannot complete a 2FA login", 1),
+    ("plugin.video.andrcooks", "**/*.py", "The Umbrella PunchPlay client ID", "The {app} PunchPlay client ID", 1),
+    ("plugin.video.andrcooks", "**/*.py", "Unable to register Umbrella with Floppy", "Unable to register {app} with Floppy", 1),
+    ("plugin.video.andrcooks", "**/*.py", "permissions required by Umbrella.", "permissions required by {app}.", 2),
+    ("plugin.video.andrcooks", "**/*.py", "do not exist in Kodi Sources.  Would you like to run full setup of Library Folders to Kodi Sources now?",
+     "do not exist in your video sources.  Would you like to run full setup of Library Folders to your video sources now?", 1),
+    ("plugin.video.andrcooks", "**/*.py", "'Kodi or the download worker stopped", "'{app} or the download worker stopped", 1),
+    ("skin.andrcooks", "xml/Custom_1117_ExtraInfoContent.xml", "to work for Umbrella.", "to work for {app}.", 1),
+    ("skin.andrcooks", "xml/Custom_1117_ExtraInfoContent.xml", "path you like within Umbrella.", "path you like within {app}.", 1),
+    ("skin.andrcooks", "xml/Custom_1117_ExtraInfoContent.xml", "How to fix Kodi crashes", "How to fix {app} crashes", 1),
+    ("skin.andrcooks", "xml/Custom_1117_ExtraInfoContent.xml", "go into the Umbrella addon", "go into the {app} addon", 1),
+    # System info > Privacy policy shows Kodi's own policy, which is not the
+    # app's to rebrand, so the app leaves that page out.
+    ("skin.andrcooks", "xml/SettingsSystemInfo.xml", "<description>Button Privacy policy</description>",
+     "<description>Button Privacy policy</description>\n\t\t\t\t\t<visible>false</visible>", 1),
+    ("script.umbrestuary.helper", "addon.xml", 'name="Umbrestuary Helper"', 'name="{app} Skin Helper"', 1),
+    ("script.umbrestuary.helper", "addon.xml", "Umbrestuary Helper for the Umbrestuary Skin.", "Helper for the {app} skin.", 3),
+    ("script.umbrestuary.helper", "**/*.py", 'dialog.ok("Umbrestuary",', 'dialog.ok("{app}",', 4),
+    ("script.umbrestuary.helper", "**/*.py", 'title = "Umbrestuary"', 'title = "{app}"', 1),
+]
+
+
+def rename_app_text(tree, app_name):
+    """Make the APP_TEXT changes; stop the build if any text has moved."""
+    addons = os.path.join(tree, "addons")
+    done = 0
+    for addon_id, pattern, old, new, count in APP_TEXT:
+        new = new.replace("{app}", app_name)
+        files = sorted(glob.glob(os.path.join(addons, addon_id, pattern), recursive=True))
+        found = 0
+        for path in files:
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            n = text.count(old)
+            if n:
+                found += n
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(text.replace(old, new))
+        if found != count:
+            raise SystemExit("%s: expected %r %d times in %s, found %d"
+                             % (addon_id, old, count, pattern, found))
+        done += found
+    return done
 
 
 ADDON_TEXT = re.compile(r'(<(summary|description|disclaimer)\b[^>]*>)(.*?)(</\2>)', re.S)
@@ -235,6 +320,7 @@ def brand_tree(tree, addons_src, art_dir, app_name="ANDRCOOKS", skin=DEFAULT_SKI
     rename_official_repo(tree)
     print("skin first-start note retitled: %s" % rename_skin_setup(tree, app_name, skin))
     n_xml = rename_addon_text(tree, app_name)
+    n_text = rename_app_text(tree, app_name)
     dropped = drop_addons(tree)
     media = replace_media(tree, art_dir)
     print("add-ons preloaded: %s" % ", ".join(ids))
@@ -242,6 +328,7 @@ def brand_tree(tree, addons_src, art_dir, app_name="ANDRCOOKS", skin=DEFAULT_SKI
     print("default skin: %s; add-on updates from any repository" % skin)
     print("language files renamed: %d" % n_po)
     print("add-on descriptions renamed: %d" % n_xml)
+    print("add-on and skin screen text renamed: %d" % n_text)
     print("left out of the app: %s" % (", ".join(dropped) or "none"))
     print("media replaced: %s" % ", ".join(media))
     return ids

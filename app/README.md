@@ -62,7 +62,11 @@ that change the app.
    the default, lets add-ons update
    from the ANDRCOOKS repository, names the device ANDRCOOKS and replaces the
    Kodi name in the interface text and add-on descriptions of everything in
-   the app (license files and credits are kept). Kodi's version check, which
+   the app (license files and credits are kept). In the ANDRCOOKS add-on,
+   skin and skin helper it also replaces the Umbrella and Umbrestuary names
+   left on their screens, dialogs and log and changelog viewers, and the
+   app leaves out System info > Privacy policy, which is Kodi's own policy.
+   Names the add-on sends to outside services stay. Kodi's version check, which
    only offers Kodi updates, is left out. Then it rebuilds, aligns and signs the APK.
 4. The "Start on Android" job installs the arm64 file and Kodi's own app on an
    Android 11 emulator, opens each one and reports whether it stays open.
@@ -90,8 +94,9 @@ KODI_HOME=/tmp/kodi HOME=/tmp/home kodi
 
 ## Limits
 
-- Kodi's own "About" screen and system info still give the Kodi version,
-  because that text is built into Kodi's program code.
+- System info still gives the version number of the Kodi engine (21.3) and
+  its build date, and the log still says Kodi, because that text is built
+  into Kodi's program code.
 - Windows and other systems aren't built yet.
 
 ## License and credits
