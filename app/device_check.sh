@@ -38,6 +38,11 @@ for i in $(seq 1 48); do
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 &&
     adb shell cat /sdcard/ui.xml 2>/dev/null | grep -oE 'text="[^"]+"' | sort -u >> "$OUT/screen_text.txt"
   if [ $i -ge 12 ] && [ "$ALIVE" = no ]; then break; fi
+  # pictures of what is on screen during the first two minutes, to look for leftover Kodi branding
+  if [ "$PKG" = com.andrcooks ] && [ $i -le 30 ]; then
+    mkdir -p "$OUT/shots"
+    adb exec-out screencap -p > "$OUT/shots/$(printf %02d $i).png" 2>/dev/null || true
+  fi
   # ANDRCOOKS's skin shows a help note on first start: press its OK once, as a person would
   if [ $i -eq 30 ] && [ "$PKG" = com.andrcooks ]; then adb shell input keyevent KEYCODE_ENTER || true; fi
 done
@@ -59,6 +64,14 @@ grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" | cut -c1-300 | tail -25 | note "A
 grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" \
   | grep -E "Loading skin|andrcooks\.autostart|Activating window ID: 10025|skin\.andrcooks|lookandfeel|plugin\.video\.andrcooks|repository\.andrcooks|cocoscrapers.*(Starting|Finished)|error <general>: .*andrcooks" \
   | cut -c1-300 | head -40 | note "Skin and add-ons"
+# small copies of the start-up pictures, printed so they can be read from the job log
+if [ -d "$OUT/shots" ] && command -v ffmpeg >/dev/null; then
+  echo "== $LABEL start-up pictures"
+  for f in "$OUT"/shots/*.png; do
+    ffmpeg -loglevel error -y -i "$f" -vf scale=400:-2 -q:v 9 "${f%.png}.jpg" && \
+      echo "SHOT $(basename "${f%.png}") $(base64 -w0 "${f%.png}.jpg")"
+  done
+fi
 # whether the start-up add-on opened ANDRCOOKS (printed in full, not as a notice)
 echo "== $LABEL start-up messages"
 grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" \
