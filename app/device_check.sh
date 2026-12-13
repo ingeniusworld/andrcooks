@@ -22,7 +22,9 @@ adb logcat -c
 # keep the whole log from the start, since Kodi writes a lot
 adb logcat > "$OUT/logcat.txt" 2>&1 &
 LOGPID=$!
-if ! adb install -r -g "$APK" > "$OUT/install.txt" 2>&1; then
+# a full install, as on a phone; a streamed install can still be copying the
+# app's files when it first opens
+if ! adb install --no-incremental -r -g "$APK" > "$OUT/install.txt" 2>&1; then
   note "Install failed" < "$OUT/install.txt"
   exit 1
 fi
@@ -90,6 +92,13 @@ grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" \
 echo "== $LABEL first start: running $ALIVE"
 grep -E " F |E AndroidRuntime|Abort message|JNI DETECTED|ClassNotFound|NoSuchMethod|UnsatisfiedLink" "$OUT/logcat.txt" \
   | grep -vE "native: #|  at |- (locked|waiting|sleeping)" | head -30 | cut -c1-400 || true
+
+# the end of the app's own log, which names what it was doing when it stopped
+KLOG=/sdcard/Android/data/$PKG/files/.kodi/temp/kodi.log
+if [ "$ALIVE" = no ]; then
+  echo "== $LABEL log at the stop"
+  adb shell tail -n 40 "$KLOG" 2>/dev/null | cut -c1-300 || true
+fi
 
 # Close the app and open it again, as a person does the next time they tap it,
 # since some problems only show once the first start has set things up.

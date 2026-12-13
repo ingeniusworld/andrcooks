@@ -124,8 +124,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Android 11, which the checks started on, and a recent Android
-        api: [30, 35]
+        # Android 11, which the checks started on, and recent Androids
+        api: [30, 35, 37]
     steps:
       - uses: actions/checkout@v5
 
