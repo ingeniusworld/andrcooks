@@ -86,5 +86,31 @@ echo "== $LABEL start-up messages"
 grep -E " [VDIWEF] Kodi *:" "$OUT/logcat.txt" \
   | grep -E "andrcooks\.autostart|plugin://plugin\.video\.andrcooks|plugin\.video\.andrcooks.*(Starting|Running|Invoking|script)" \
   | cut -c1-300 | head -40 || true
+# the first start's crash lines in full, since notices get cut short
+echo "== $LABEL first start: running $ALIVE"
+grep -E " F |E AndroidRuntime|Abort message|JNI DETECTED|ClassNotFound|NoSuchMethod|UnsatisfiedLink" "$OUT/logcat.txt" \
+  | grep -vE "native: #|  at |- (locked|waiting|sleeping)" | head -30 | cut -c1-400 || true
+
+# Close the app and open it again, as a person does the next time they tap it,
+# since some problems only show once the first start has set things up.
+adb shell am force-stop "$PKG" >/dev/null 2>&1 || true
+sleep 3
+adb logcat -c
+adb logcat > "$OUT/logcat2.txt" 2>&1 &
+LOGPID=$!
+adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+ALIVE2=no
+for i in $(seq 1 18); do
+  sleep 5
+  if adb shell pidof "$PKG" >/dev/null 2>&1; then ALIVE2=yes; else ALIVE2=no; fi
+  if [ $i -ge 6 ] && [ "$ALIVE2" = no ]; then break; fi
+done
+kill $LOGPID 2>/dev/null; sleep 1
+echo "== $LABEL second start: running $ALIVE2"
+grep -E " F |E AndroidRuntime|Abort message|JNI DETECTED|ClassNotFound|NoSuchMethod|UnsatisfiedLink" "$OUT/logcat2.txt" \
+  | grep -vE "native: #|  at |- (locked|waiting|sleeping)" | head -30 | cut -c1-400 || true
+grep -E " [VDIWEF] Kodi *:" "$OUT/logcat2.txt" | grep -E "error|ERROR|autostart" | cut -c1-300 | head -20 || true
+echo "Running after opening it a second time: $ALIVE2" | note "Second start"
+
 adb uninstall "$PKG" >/dev/null 2>&1 || true
-[ "$ALIVE" = yes ]
+[ "$ALIVE" = yes ] && [ "$ALIVE2" = yes ]

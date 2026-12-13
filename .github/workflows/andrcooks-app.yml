@@ -118,9 +118,14 @@ jobs:
           done
 
   device:
-    name: Start on Android
+    name: Start on Android ${{ matrix.api }}
     needs: android
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Android 11, which the checks started on, and a recent Android
+        api: [30, 35]
     steps:
       - uses: actions/checkout@v5
 
@@ -149,7 +154,7 @@ jobs:
       - name: Install and open the app
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: ${{ matrix.api }}
           target: google_apis
           arch: x86_64
           ram-size: 4096M
@@ -163,6 +168,6 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: device-check
+          name: device-check-${{ matrix.api }}
           path: build/device
           retention-days: 14
