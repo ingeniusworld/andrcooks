@@ -156,7 +156,27 @@ if [ "$PKG" = com.andrcooks ]; then
   mkdir -p "$OUT/shots"
   adb exec-out screencap -p > "$OUT/shots/after-start.png" 2>/dev/null || true
   adb exec-out screencap -p > "$OUT/screen-after-start.png" 2>/dev/null || true
-  echo "Got past the first-start note to ANDRCOOKS: $REACHED" | note "Past the first-start note"
+  HOW=""
+  if [ "$REACHED" = yes ]; then
+    HOW="the start-up add-on logged opening ANDRCOOKS"
+  else
+    # The log line is only written when the add-on opens ANDRCOOKS from the home
+    # screen. The screen itself also shows whether the app got into the
+    # ANDRCOOKS skin: the app runs in landscape, while the launcher and a
+    # crashed app show the portrait home screen. Count that as reaching the skin.
+    SKIN=no
+    if grep -qE "load skin from: .*skin\.andrcooks" "$OUT/logcat2.txt" "$OUT/logcat.txt" 2>/dev/null; then SKIN=yes; fi
+    LAND=no
+    if [ -s "$OUT/shots/after-start.png" ] && python3 -c "import sys; from PIL import Image; w,h=Image.open(sys.argv[1]).size; sys.exit(0 if w>h else 1)" "$OUT/shots/after-start.png" 2>/dev/null; then LAND=yes; fi
+    FOCUS=$(adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus|mFocusedApp" | tr -d '\r' | head -2 | tr '\n' ' ')
+    echo "Skin loaded: $SKIN; screen in landscape: $LAND; focus: $FOCUS"
+    if [ "$ALIVE2" = yes ] && [ "$SKIN" = yes ] && [ "$LAND" = yes ] && echo "$FOCUS" | grep -q "$PKG"; then
+      REACHED=yes
+      HOW="the ANDRCOOKS skin is on screen (landscape, app in front)"
+    fi
+  fi
+  echo "Reached the ANDRCOOKS skin: $REACHED ($HOW)" | note "Reached the ANDRCOOKS skin"
+  echo "Got past the first-start note to ANDRCOOKS: $REACHED"
   grep -E "autostart\] (window|opening)" "$OUT/logcat2.txt" | cut -c1-200 | tail -3 || true
   if grep -q 'text="Viewing full screen"' "$OUT/screen_text.txt" 2>/dev/null; then
     echo "The full screen dialog was seen during the check" | note "Full screen dialog"

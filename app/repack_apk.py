@@ -327,7 +327,41 @@ def verify_alignment(apk, build_tools):
                 print("readelf %s LOAD align %s" % (name, " ".join(aligns)))
     if not checked or bad:
         raise SystemExit("native libraries not aligned for 16 KB pages: %s" % (", ".join(bad) or "none found"))
+    with zipfile.ZipFile(apk) as z:
+        unsafe = [n for n in z.namelist() if n.startswith("lib/") and n.endswith(".so")
+                  and align16k.relro_unsafe_on_16k(z.read(n))]
+        kodis = [n for n in z.namelist() if n.startswith("lib/") and n.endswith("/libkodi.so")]
+        nofiles = [n for n in kodis if b"getFilesDir\0()Ljava/io/File;" not in z.read(n)]
+    if unsafe:
+        raise SystemExit("RELRO unsafe on 16 KB pages: %s" % ", ".join(unsafe))
+    if not kodis or nofiles:
+        raise SystemExit("libkodi.so does not use the files folder: %s" % (", ".join(nofiles) or "no libkodi.so"))
+    print("no library has RELRO that is unsafe on 16 KB pages; libkodi.so uses the files folder")
     print("all %d native libraries in the APK are aligned for 16 KB pages" % checked)
+
+
+def use_files_dir(work, libs):
+    """xbmc PR 28129: Splash.SetupEnvironment and the native SetupEnv both use
+    the cache folder for the extracted APK assets. Point both at the files
+    folder instead."""
+    changed = 0
+    for path in glob.glob(os.path.join(work, "smali*", "**", "Splash.smali"), recursive=True):
+        text = read(path)
+        old = ";->getCacheDir()Ljava/io/File;"
+        n = text.count(old)
+        if n != 1:
+            raise SystemExit("%s: expected one getCacheDir call, found %d" % (path, n))
+        write(path, text.replace(old, ";->getFilesDir()Ljava/io/File;"))
+        changed += 1
+    if not changed:
+        raise SystemExit("Splash.smali not found")
+    kodis = glob.glob(os.path.join(libs, "*", "libkodi.so"))
+    if not kodis:
+        raise SystemExit("libkodi.so not found")
+    for path in kodis:
+        align16k.use_files_dir(path)
+    print("extracted app files moved from the cache folder to the files folder: "
+          "%d Splash, %d libkodi.so" % (changed, len(kodis)))
 
 
 def main():
@@ -375,6 +409,22 @@ def main():
     if bad:
         raise SystemExit("not aligned for 16 KB pages: %s" % ", ".join(bad))
     print("native libraries aligned for 16 KB pages: %d" % len(done))
+
+    # On 16 KB pages the loader rounds RELRO protection to whole 16 KB pages,
+    # which can make writable data read-only (the app then crashes with
+    # SIGSEGV SEGV_ACCERR, seen in libc++_shared.so) or take execute access
+    # from code. Drop RELRO from the libraries where that can happen.
+    relro = align16k.fix_relro_tree(libs)
+    for path, why in relro:
+        print("RELRO dropped for 16 KB pages: %s (%s)" % (os.path.relpath(path, libs), why))
+    print("libraries with RELRO dropped for 16 KB pages: %d" % len(relro))
+    left = [p for p in done if align16k.relro_unsafe_on_16k(open(p, "rb").read())]
+    if left:
+        raise SystemExit("RELRO still unsafe on 16 KB pages: %s" % ", ".join(left))
+
+    # Backport of xbmc PR 28129: keep the extracted app files in the files
+    # folder instead of the cache folder, which Android may clear.
+    use_files_dir(a.work, libs)
 
     unsigned = a.out + ".unsigned"
     aligned = a.out + ".aligned"

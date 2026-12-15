@@ -112,6 +112,125 @@ def check(data, page=PAGE):
     return ok
 
 
+PT_GNU_RELRO = 0x6474E552
+PT_NULL = 0
+SHF_WRITE = 1
+SHF_EXECINSTR = 4
+
+
+def _layout(data):
+    """Program headers and sections, for ELF32 and ELF64 little-endian."""
+    if data[4] == 2:
+        e_phoff = struct.unpack_from("<Q", data, 0x20)[0]
+        e_shoff = struct.unpack_from("<Q", data, 0x28)[0]
+        e_phentsize, e_phnum, e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHHHH", data, 0x36)
+        ptr, wide = "<Q", True
+    else:
+        e_phoff = struct.unpack_from("<I", data, 0x1C)[0]
+        e_shoff = struct.unpack_from("<I", data, 0x20)[0]
+        e_phentsize, e_phnum, e_shentsize, e_shnum, e_shstrndx = struct.unpack_from("<HHHHH", data, 0x2A)
+        ptr, wide = "<I", False
+    phdrs = []
+    for i in range(e_phnum):
+        o = e_phoff + i * e_phentsize
+        p_type = struct.unpack_from("<I", data, o)[0]
+        if wide:
+            p_vaddr = struct.unpack_from("<Q", data, o + 16)[0]
+            p_memsz = struct.unpack_from("<Q", data, o + 40)[0]
+        else:
+            p_vaddr = struct.unpack_from("<I", data, o + 8)[0]
+            p_memsz = struct.unpack_from("<I", data, o + 20)[0]
+        phdrs.append(dict(hdr=o, type=p_type, vaddr=p_vaddr, memsz=p_memsz))
+    secs = []
+    if e_shnum and e_shstrndx < e_shnum:
+        raw = []
+        for i in range(e_shnum):
+            o = e_shoff + i * e_shentsize
+            name = struct.unpack_from("<I", data, o)[0]
+            if wide:
+                flags, addr = struct.unpack_from("<QQ", data, o + 8)
+                size = struct.unpack_from("<Q", data, o + 32)[0]
+            else:
+                flags, addr = struct.unpack_from("<II", data, o + 8)
+                size = struct.unpack_from("<I", data, o + 20)[0]
+            raw.append((name, flags, addr, size))
+        o = e_shoff + e_shstrndx * e_shentsize
+        so = struct.unpack_from(ptr, data, o + (24 if wide else 16))[0]
+        for name, flags, addr, size in raw:
+            end = data.index(b"\0", so + name)
+            secs.append(dict(name=data[so + name:end].decode(), flags=flags, addr=addr, size=size))
+    return phdrs, secs
+
+
+def relro_unsafe_on_16k(data, page=PAGE):
+    """On a 16 KB page device the loader makes every page touched by
+    PT_GNU_RELRO read-only, rounding the start down and the end up to the page
+    size. A library linked for 4 KB pages can then lose write access to .data
+    or .bss just after RELRO, or execute access to code just before it.
+    Returns a reason string when that can happen, else None."""
+    phdrs, secs = _layout(data)
+    for r in phdrs:
+        if r["type"] != PT_GNU_RELRO:
+            continue
+        start, end = r["vaddr"], r["vaddr"] + r["memsz"]
+        pstart = start & ~(page - 1)
+        pend = (end + page - 1) & ~(page - 1)
+        for s in secs:
+            if not (s["flags"] & SHF_ALLOC) or s["size"] == 0:
+                continue
+            a, b = s["addr"], s["addr"] + s["size"]
+            if (s["flags"] & SHF_WRITE) and a < pend and b > end:
+                return "%s just after RELRO would become read-only" % s["name"]
+            if (s["flags"] & SHF_EXECINSTR) and a < start and b > pstart:
+                return "%s just before RELRO would lose execute access" % s["name"]
+    return None
+
+
+def fix_relro(path, page=PAGE):
+    """Drop PT_GNU_RELRO from a library whose RELRO would cover writable data
+    or code on 16 KB pages. RELRO is only a hardening feature, so the library
+    runs the same without it. Returns the reason, or None if unchanged."""
+    data = bytearray(open(path, "rb").read())
+    reason = relro_unsafe_on_16k(bytes(data), page)
+    if not reason:
+        return None
+    phdrs, _ = _layout(bytes(data))
+    for r in phdrs:
+        if r["type"] == PT_GNU_RELRO:
+            struct.pack_into("<I", data, r["hdr"], PT_NULL)
+    open(path, "wb").write(bytes(data))
+    return reason
+
+
+def fix_relro_tree(root):
+    changed = []
+    for dirpath, _, names in os.walk(root):
+        for name in sorted(names):
+            if name.endswith(".so"):
+                path = os.path.join(dirpath, name)
+                if open(path, "rb").read(4) != b"\x7fELF":
+                    continue
+                reason = fix_relro(path)
+                if reason:
+                    changed.append((path, reason))
+    return changed
+
+
+def use_files_dir(path):
+    """Backport of xbmc PR 28129 for the native side: CJNIContext::getCacheDir()
+    asks Java for Context.getCacheDir(). Renaming that method name string to
+    getFilesDir (same length) makes it ask for Context.getFilesDir() instead,
+    so extracted assets live in the files folder, which Android never clears."""
+    data = bytearray(open(path, "rb").read())
+    old, new = b"getCacheDir\0", b"getFilesDir\0"
+    n = data.count(old)
+    if n != 1 or data.count(b"getFilesDir") != 0:
+        raise SystemExit("%s: expected one getCacheDir string, found %d" % (path, n))
+    i = data.index(old)
+    data[i:i + len(old)] = new
+    open(path, "wb").write(bytes(data))
+
+
 def align_tree(root):
     """Realign every .so under root (all ABIs). Returns the paths handled."""
     done = []
