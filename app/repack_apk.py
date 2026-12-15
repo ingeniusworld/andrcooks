@@ -25,6 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import art  # noqa: E402
 import kodi_brand  # noqa: E402
+import align16k  # noqa: E402
 
 ANDROID = "http://schemas.android.com/apk/res/android"
 A = "{%s}" % ANDROID
@@ -298,6 +299,37 @@ def tool(build_tools, name):
     return path
 
 
+def verify_alignment(apk, build_tools):
+    """Fail unless the APK is zip-aligned for 16 KB pages and every native
+    library inside it has 16 KB aligned LOAD segments."""
+    import tempfile
+    import zipfile
+    zipalign = subprocess.run([tool(build_tools, "zipalign"), "-c", "-P", "16", "-v", "4", apk],
+                              capture_output=True, text=True)
+    tail = [l for l in zipalign.stdout.splitlines()
+            if "Verification" in l or "NOT" in l or "BAD" in l or ".so" in l and "uncompressed" in l]
+    print("zipalign -c -P 16 -v 4: %s" % ("; ".join(l.strip() for l in tail) or zipalign.stdout.strip()[-200:]))
+    if zipalign.returncode != 0:
+        raise SystemExit("APK is not zip-aligned for 16 KB pages")
+    checked, bad = 0, []
+    with zipfile.ZipFile(apk) as z, tempfile.TemporaryDirectory() as tmp:
+        for name in z.namelist():
+            if name.startswith("lib/") and name.endswith(".so"):
+                data = z.read(name)
+                checked += 1
+                if not align16k.check(data):
+                    bad.append(name)
+                path = os.path.join(tmp, os.path.basename(name))
+                with open(path, "wb") as f:
+                    f.write(data)
+                out = subprocess.run(["readelf", "-lW", path], capture_output=True, text=True).stdout
+                aligns = sorted({l.split()[-1] for l in out.splitlines() if l.strip().startswith("LOAD")})
+                print("readelf %s LOAD align %s" % (name, " ".join(aligns)))
+    if not checked or bad:
+        raise SystemExit("native libraries not aligned for 16 KB pages: %s" % (", ".join(bad) or "none found"))
+    print("all %d native libraries in the APK are aligned for 16 KB pages" % checked)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--apk", required=True, help="official Kodi APK")
@@ -332,10 +364,23 @@ def main():
             raise SystemExit("assets/%s missing; this APK is not laid out as expected" % needed)
     kodi_brand.brand_tree(assets, a.addons, a.art, a.name)
 
+    # Kodi 21.3's native libraries are aligned for 4 KB memory pages. On a
+    # device with 16 KB pages they fail to load and the app closes right
+    # after the splash screen, so realign every library of every ABI.
+    libs = os.path.join(a.work, "lib")
+    done = align16k.align_tree(libs) if os.path.isdir(libs) else []
+    if not done:
+        raise SystemExit("no native libraries found to align for 16 KB pages")
+    bad = [p for p in done if not align16k.check(open(p, "rb").read())]
+    if bad:
+        raise SystemExit("not aligned for 16 KB pages: %s" % ", ".join(bad))
+    print("native libraries aligned for 16 KB pages: %d" % len(done))
+
     unsigned = a.out + ".unsigned"
     aligned = a.out + ".aligned"
     run("java", "-jar", a.apktool, "b", "-o", unsigned, a.work)
-    run(tool(a.build_tools, "zipalign"), "-p", "-f", "4", unsigned, aligned)
+    # -P 16: uncompressed libraries start on a 16 KB boundary (-P cannot be combined with -p)
+    run(tool(a.build_tools, "zipalign"), "-P", "16", "-f", "4", unsigned, aligned)
     sign = [tool(a.build_tools, "apksigner"), "sign", "--ks", a.keystore,
             "--ks-key-alias", a.key_alias, "--ks-pass", "env:ANDRCOOKS_KS_PASS"]
     if os.environ.get("ANDRCOOKS_KEY_PASS"):
@@ -344,6 +389,7 @@ def main():
     os.remove(unsigned)
     os.remove(aligned)
     run(tool(a.build_tools, "apksigner"), "verify", "--print-certs", a.out)
+    verify_alignment(a.out, a.build_tools)
     badging = subprocess.run([tool(a.build_tools, "aapt2"), "dump", "badging", a.out],
                              capture_output=True, text=True).stdout
     for line in badging.splitlines():

@@ -11,6 +11,15 @@ LABEL="${3:-ANDRCOOKS}"
 OUT="build/device/$LABEL"
 mkdir -p "$OUT"
 
+# tap the "Got it" button of the full screen dialog, found on screen
+tap_got_it() {
+  local xy
+  xy=$(adb shell cat /sdcard/ui.xml 2>/dev/null | tr '>' '\n' | grep 'text="Got it"' \
+    | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' | head -1 \
+    | grep -oE '[0-9]+' | paste -sd' ' | awk '{print int(($1+$3)/2), int(($2+$4)/2)}')
+  if [ -n "$xy" ]; then adb shell input tap $xy || true; else adb shell input keyevent KEYCODE_ENTER || true; fi
+}
+
 note() {  # one GitHub notice per call, multi-line text allowed
   python3 -c "import sys;t=sys.stdin.read()[:6000];print('::notice title='+sys.argv[1]+'::'+t.replace('%','%25').replace('\r','').replace('\n','%0A'))" "$LABEL: $1"
 }
@@ -29,6 +38,11 @@ if ! adb install --no-incremental -r -g "$APK" > "$OUT/install.txt" 2>&1; then
   exit 1
 fi
 adb shell appops set "$PKG" MANAGE_EXTERNAL_STORAGE allow >/dev/null 2>&1 || true
+# Android shows a "Viewing full screen ... Got it" dialog the first time an app
+# goes full screen. It covered the app in the screenshots of the Android 15 and
+# 16 checks, so turn it off before opening the app.
+adb shell settings put secure immersive_mode_confirmations confirmed >/dev/null 2>&1 || true
+echo "Memory page size: $(adb shell getconf PAGE_SIZE | tr -d '\r') bytes" | note "Page size"
 adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 
 # First start unpacks the app and add-ons, which is slow on an emulator.
@@ -45,8 +59,15 @@ for i in $(seq 1 48); do
     mkdir -p "$OUT/shots"
     adb exec-out screencap -p > "$OUT/shots/$(printf %02d $i).png" 2>/dev/null || true
   fi
-  # ANDRCOOKS's skin shows a help note on first start: press its OK once, as a person would
-  if [ $i -eq 30 ] && [ "$PKG" = com.andrcooks ]; then adb shell input keyevent KEYCODE_ENTER || true; fi
+  # if the full screen dialog still shows, press its "Got it"
+  if adb shell cat /sdcard/ui.xml 2>/dev/null | grep -q 'text="Viewing full screen"'; then
+    tap_got_it
+  fi
+  # ANDRCOOKS's skin shows a help note on first start: press its OK, as a person
+  # would, once it has had time to show, and again if it is still open
+  if [ "$PKG" = com.andrcooks ] && [ $i -ge 18 ] && [ $((i % 6)) -eq 0 ]; then
+    if ! grep -q "opening ANDRCOOKS" "$OUT/logcat.txt"; then adb shell input keyevent KEYCODE_DPAD_CENTER || true; fi
+  fi
 done
 sleep 20
 if adb shell pidof "$PKG" >/dev/null 2>&1; then ALIVE=yes; else ALIVE=no; fi
@@ -121,5 +142,26 @@ grep -E " F |E AndroidRuntime|Abort message|JNI DETECTED|ClassNotFound|NoSuchMet
 grep -E " [VDIWEF] Kodi *:" "$OUT/logcat2.txt" | grep -E "error|ERROR|autostart" | cut -c1-300 | head -20 || true
 echo "Running after opening it a second time: $ALIVE2" | note "Second start"
 
+# ANDRCOOKS should get past the skin's first-start note to a real screen: the
+# start-up add-on logs "opening ANDRCOOKS" once the home screen is ready, and
+# then the ANDRCOOKS add-on opens. Keep a picture of that screen.
+REACHED=yes
+if [ "$PKG" = com.andrcooks ]; then
+  REACHED=no
+  for i in $(seq 1 12); do
+    if grep -q "autostart\] opening ANDRCOOKS" "$OUT/logcat2.txt" "$OUT/logcat.txt"; then REACHED=yes; break; fi
+    adb shell input keyevent KEYCODE_DPAD_CENTER >/dev/null 2>&1 || true
+    sleep 5
+  done
+  mkdir -p "$OUT/shots"
+  adb exec-out screencap -p > "$OUT/shots/after-start.png" 2>/dev/null || true
+  adb exec-out screencap -p > "$OUT/screen-after-start.png" 2>/dev/null || true
+  echo "Got past the first-start note to ANDRCOOKS: $REACHED" | note "Past the first-start note"
+  grep -E "autostart\] (window|opening)" "$OUT/logcat2.txt" | cut -c1-200 | tail -3 || true
+  if grep -q 'text="Viewing full screen"' "$OUT/screen_text.txt" 2>/dev/null; then
+    echo "The full screen dialog was seen during the check" | note "Full screen dialog"
+  fi
+fi
+
 adb uninstall "$PKG" >/dev/null 2>&1 || true
-[ "$ALIVE" = yes ] && [ "$ALIVE2" = yes ]
+[ "$ALIVE" = yes ] && [ "$ALIVE2" = yes ] && [ "$REACHED" = yes ]

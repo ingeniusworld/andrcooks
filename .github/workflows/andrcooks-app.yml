@@ -78,18 +78,17 @@ jobs:
           KS_PASS: ${{ secrets.ANDRCOOKS_KS_PASS }}
         run: |
           set -euo pipefail
-          if [ -n "$KEYSTORE_B64" ]; then
-            echo "$KEYSTORE_B64" | base64 -d > build/key.jks
-            echo "ANDRCOOKS_KS_PASS=$KS_PASS" >> "$GITHUB_ENV"
-            echo "Signing with the ANDRCOOKS key from the repository secrets" | tee -a "$LOG"
-          else
-            PASS=$(openssl rand -hex 16)
-            echo "::add-mask::$PASS"
-            keytool -genkeypair -keystore build/key.jks -alias andrcooks -keyalg RSA -keysize 4096 \
-              -validity 10000 -storepass "$PASS" -dname "CN=ANDRCOOKS test build" >/dev/null
-            echo "ANDRCOOKS_KS_PASS=$PASS" >> "$GITHUB_ENV"
-            echo "::warning::Test build signed with a one-off key. Set the ANDRCOOKS_KEYSTORE_B64 and ANDRCOOKS_KS_PASS secrets for builds that can update each other."
+          # Every APK is signed with the permanent ANDRCOOKS key, so a new
+          # build installs as an update over the one before. Never fall back
+          # to a one-off key: builds signed with different keys can't update
+          # each other.
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KS_PASS" ]; then
+            echo "::error::The ANDRCOOKS_KEYSTORE_B64 and ANDRCOOKS_KS_PASS repository secrets are not available, so the app can't be signed with the permanent key."
+            exit 1
           fi
+          echo "$KEYSTORE_B64" | base64 -d > build/key.jks
+          echo "ANDRCOOKS_KS_PASS=$KS_PASS" >> "$GITHUB_ENV"
+          echo "Signing with the ANDRCOOKS key from the repository secrets" | tee -a "$LOG"
 
       - name: Build the ANDRCOOKS app
         run: |
@@ -100,6 +99,19 @@ jobs:
             --keystore build/key.jks --key-alias andrcooks --out "$OUT" 2>&1 | tee -a "$LOG"
           echo "APK=$OUT" >> "$GITHUB_ENV"
           echo "::notice title=Built::$(basename "$OUT") $(du -h "$OUT" | cut -f1)"
+
+      - name: Check the signing key
+        run: |
+          set -euo pipefail
+          # SHA-256 of the permanent ANDRCOOKS signing certificate (public, not a secret)
+          WANT=ac0dd0e45955a75dd130e8b52d4b2056f5eaf4a472018a6c339ef3a9361cc76f
+          GOT=$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -1)
+          "$BUILD_TOOLS/apksigner" verify --print-certs "$APK" | grep -E "^Signer #1 certificate (DN|SHA-256 digest)" | tee -a "$LOG"
+          if [ "$GOT" != "$WANT" ]; then
+            echo "::error::$(basename "$APK") is not signed with the permanent ANDRCOOKS key (certificate SHA-256 $GOT)"
+            exit 1
+          fi
+          echo "Signed with the permanent ANDRCOOKS key" | tee -a "$LOG"
 
       - uses: actions/upload-artifact@v5
         with:
@@ -118,14 +130,19 @@ jobs:
           done
 
   device:
-    name: Start on Android ${{ matrix.api }}
+    name: Start on Android ${{ matrix.name }}
     needs: android
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        # Android 11, which the checks started on, and recent Androids
-        api: [30, 35, 36]
+        # Android 11, which the checks started on, recent Androids, and an
+        # Android 15 image that uses 16 KB memory pages, like newer devices can
+        include:
+          - {name: "30", api: 30, target: google_apis}
+          - {name: "35", api: 35, target: google_apis}
+          - {name: "36", api: 36, target: google_apis}
+          - {name: "35 with 16 KB pages", api: 35, target: google_apis_ps16k}
     steps:
       - uses: actions/checkout@v5
 
@@ -155,19 +172,20 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: ${{ matrix.api }}
-          target: google_apis
+          target: ${{ matrix.target }}
           arch: x86_64
           ram-size: 4096M
           disk-size: 6000M
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: |
+            echo "Page size: $(adb shell getconf PAGE_SIZE)"
             bash app/device_check.sh build/kodi.apk org.xbmc.kodi Kodi || echo "::warning::Kodi itself did not stay open on the emulator"
             bash app/device_check.sh "$(ls build/apk/*.apk | head -1)" com.andrcooks ANDRCOOKS
 
       - uses: actions/upload-artifact@v5
         if: always()
         with:
-          name: device-check-${{ matrix.api }}
+          name: device-check-${{ matrix.name == '35 with 16 KB pages' && '35-16kb' || matrix.api }}
           path: build/device
           retention-days: 14
