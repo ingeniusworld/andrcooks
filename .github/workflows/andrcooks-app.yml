@@ -105,8 +105,10 @@ jobs:
           set -euo pipefail
           # SHA-256 of the permanent ANDRCOOKS signing certificate (public, not a secret)
           WANT=ac0dd0e45955a75dd130e8b52d4b2056f5eaf4a472018a6c339ef3a9361cc76f
-          GOT=$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -1)
-          "$BUILD_TOOLS/apksigner" verify --print-certs "$APK" | grep -E "^Signer #1 certificate (DN|SHA-256 digest)" | tee -a "$LOG"
+          # newer apksigner writes "V3.0 Signer: certificate ...", older ones "Signer #1 certificate ..."
+          CERTS=$("$BUILD_TOOLS/apksigner" verify --print-certs "$APK" 2>/dev/null || true)
+          GOT=$(echo "$CERTS" | sed -n 's/^.*certificate SHA-256 digest: //p' | head -1 | tr 'A-F' 'a-f' | tr -d ':')
+          echo "$CERTS" | grep -E "certificate (DN|SHA-256 digest)" | tee -a "$LOG"
           if [ "$GOT" != "$WANT" ]; then
             echo "::error::$(basename "$APK") is not signed with the permanent ANDRCOOKS key (certificate SHA-256 $GOT)"
             exit 1
