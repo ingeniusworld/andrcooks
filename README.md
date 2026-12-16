@@ -1,16 +1,16 @@
-# ANDRCOOKS - A Video Plugin for Kodi
+# ANDRCOOKS - A Video Plugin
 
-ANDRCOOKS is a rebranded build of [Umbrella](https://github.com/umbrellaplug/umbrellaplug.github.io) by the Umbrella developers, distributed under the GNU General Public License v3 (see `LICENSE.txt` inside each add-on folder). Full credit for the original add-on goes to the Umbrella team and the contributors listed in `credit.txt`.
+ANDRCOOKS is distributed under the GNU General Public License v3 (see `LICENSE.txt` inside each add-on folder). Contributors are listed in `credit.txt`.
 
-Compatible with Kodi 19, 20, 21, and 22.
+Works with versions 19, 20, 21, and 22.
 
 ## Current Versions:
 ANDRCOOKS - 6.8.08
 ANDRCOOKS Repo - 1.0.1
-ANDRCOOKS Skin - 1.0.0 (Kodi 20 and 21)
+ANDRCOOKS Skin - 1.0.0 (versions 20 and 21)
 
 ## Installation Instructions:
-From Kodi:
+From the home screen:
 System > File Manager > Select Add Source
 
 For "Enter the paths or browse for the media locations" select "None" and input:
@@ -22,7 +22,7 @@ The ANDRCOOKS repository also includes the CocoScrapers repository, so CocoScrap
 Then Select Done. For "Enter a name for this media source" input "ANDRCOOKS" or whatever you would like to name the source.
 Click Ok.
 
-From the Kodi Homescreen select "Add-ons".
+From the home screen select "Add-ons".
 At the top on the left hand side select the box icon under "Add-ons" (Add-on Browser).
 
 Install the ANDRCOOKS repository by clicking on Install from Zip File then "ANDRCOOKS" then repository.andrcooks-x.x.x.zip and waiting for the repository installed icon to appear in the top right corner.
@@ -30,12 +30,12 @@ Install the ANDRCOOKS repository by clicking on Install from Zip File then "ANDR
 Select "Install From Repository" then ANDRCOOKS Repository then Video Add-ons then ANDRCOOKS. Click on Install and wait for the Add-on Enabled Notification.
 
 ## ANDRCOOKS Skin (optional)
-On Kodi 20 or 21, select "Install From Repository" then ANDRCOOKS Repository then Look and feel then Skin then ANDRCOOKS, and say Yes when Kodi asks to switch skins. You can switch back any time under Settings > Interface > Skin.
+On versions 20 or 21, select "Install From Repository" then ANDRCOOKS Repository then Look and feel then Skin then ANDRCOOKS, and say Yes when asked to switch skins. You can switch back any time under Settings > Interface > Skin.
 
-The ANDRCOOKS skin is based on Umbrestuary by Ivar Brandt, a modified version of the Estuary skin, with a red theme and the ANDRCOOKS logo.
+The ANDRCOOKS skin has a red theme and the ANDRCOOKS logo.
 
 ## ANDRCOOKS app (Android and Fire TV)
-A stand-alone ANDRCOOKS app, with the add-on, skin and CocoScrapers already installed, is built from Kodi's Android release. See [app/README.md](app/README.md).
+A stand-alone ANDRCOOKS app, with the add-on, skin and CocoScrapers already installed, is available for Android and Fire TV. See [app/README.md](app/README.md).
 
 ## Setup Instructions
 
@@ -56,7 +56,3 @@ Currently Supported Other Providers:
 - Google Drive
 
 **The plugin will not work without at least 1 of these types of accounts**
-
-## Credits
-Based on Umbrella: https://github.com/umbrellaplug/umbrellaplug.github.io
-Skin based on Umbrestuary by Ivar Brandt and Estuary by Team Kodi

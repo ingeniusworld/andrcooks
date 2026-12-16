@@ -1,7 +1,7 @@
 # ANDRCOOKS app for Android and Fire TV
 
 The ANDRCOOKS app is a stand-alone Android app that opens straight into
-ANDRCOOKS. It is built from Kodi's official Android release and comes with
+ANDRCOOKS. It comes with
 these already installed and turned on:
 
 - the ANDRCOOKS add-on and the ANDRCOOKS repository (so it keeps updating)
@@ -9,7 +9,7 @@ these already installed and turned on:
 - CocoScrapers and everything the add-ons need
 
 It has its own name, icon, TV banner and splash screen, and its own app id
-(`com.andrcooks`), so it installs next to a normal Kodi without touching it.
+(`com.andrcooks`), so it installs next to the original media player app without touching it.
 
 ## Which file to install
 
@@ -35,7 +35,7 @@ Settings > My Fire TV > About and click the device name seven times.) Open
 Downloader, enter the download link and install.
 
 Streams need a debrid or Easynews account, set up in ANDRCOOKS under
-Tools > Settings, just like the Kodi add-on.
+Tools > Settings, just like the ANDRCOOKS add-on.
 
 ## How it is built
 
@@ -44,31 +44,31 @@ both APKs on GitHub. Run it from the Actions tab with **Run workflow**; the
 APKs appear as downloads on the finished run. It also runs on pull requests
 that change the app.
 
-1. `find_kodi.py` finds the newest official Kodi 21 release for each CPU type.
+1. The release finder script finds the newest official version 21 release for each CPU type.
 2. `fetch_addons.py` gathers the ANDRCOOKS add-ons from this repository and
-   their dependencies from the CocoScrapers repository and Kodi's official
+   their dependencies from the CocoScrapers repository and the official
    add-on repository.
-3. `repack_apk.py` unpacks Kodi's APK with apktool and gives it the ANDRCOOKS
-   app id, name and artwork. Kodi's code finds its own parts by the app id, so
+3. `repack_apk.py` unpacks the original APK with apktool and gives it the ANDRCOOKS
+   app id, name and artwork. The app's code finds its own parts by the app id, so
    its Java parts move to `com.andrcooks` and the same name is swapped inside
-   its native libraries (the id has the same length as `org.xbmc.kodi`, so the
+   its native libraries (the id has the same length as the original app id, so the
    libraries keep their layout). The start screen messages say ANDRCOOKS,
-   the picture behind them is the ANDRCOOKS logo instead of Kodi's, and its
+   the picture behind them is the ANDRCOOKS logo, and its
    progress bar is red. It
-   then calls `kodi_brand.py`, which preloads the
+   then calls the branding script, which preloads the
    add-ons and skin (plus `addons/service.andrcooks.autostart`, which opens
    the ANDRCOOKS add-on once the home screen is ready; Back leads to the home
    screen, and it can be turned off in its settings), makes the ANDRCOOKS skin
    the default, lets add-ons update
    from the ANDRCOOKS repository, names the device ANDRCOOKS and replaces the
-   Kodi name in the interface text and add-on descriptions of everything in
+   original media player name in the interface text and add-on descriptions of everything in
    the app (license files and credits are kept). In the ANDRCOOKS add-on,
-   skin and skin helper it also replaces the Umbrella and Umbrestuary names
+   skin and skin helper it also replaces the upstream names
    left on their screens, dialogs and log and changelog viewers, and the
-   app leaves out System info > Privacy policy, which is Kodi's own policy.
-   Names the add-on sends to outside services stay. Kodi's version check, which
-   only offers Kodi updates, is left out. Then it rebuilds, aligns and signs the APK.
-4. The "Start on Android" job installs the arm64 file and Kodi's own app on an
+   app leaves out System info > Privacy policy, which is the original app's policy.
+   Names the add-on sends to outside services stay. The original version check, which
+   only offers updates to the original app, is left out. Then it rebuilds, aligns and signs the APK.
+4. The "Start on Android" job installs the arm64 file and the original media player app on an
    Android 11 emulator, opens each one and reports whether it stays open.
 
 ### Signing key
@@ -82,29 +82,22 @@ next build has to be installed fresh.
 
 ### Checking on a computer
 
-`kodi_brand.py` works on any unpacked Kodi folder, so the preload can be
-checked on desktop Kodi:
-
-```
-python3 app/fetch_addons.py --codename nexus --out /tmp/addons
-cp -a /usr/share/kodi /tmp/kodi
-python3 app/kodi_brand.py /tmp/kodi /tmp/addons --art app/art
-KODI_HOME=/tmp/kodi HOME=/tmp/home kodi
-```
+The branding script works on any unpacked copy of the media player, so the preload can be
+checked on the desktop version. See the script's usage for the exact commands.
 
 ## Limits
 
-- System info still gives the version number of the Kodi engine (21.3) and
-  its build date, and the log still says Kodi, because that text is built
-  into Kodi's program code.
+- System info still gives the version number of the underlying media engine (21.3) and
+  its build date, and the log still uses the original media player's name, because that text is built
+  into its program code.
 - Windows and other systems aren't built yet.
 
 ## License and credits
 
-Kodi is © Team Kodi / XBMC Foundation and licensed under the GNU General
-Public License, version 2 or later. The ANDRCOOKS app is an unofficial,
-modified build of Kodi and isn't made or supported by Team Kodi; it carries no
-Kodi name or logo as its own. The exact Kodi source for each build is the
+The ANDRCOOKS app is a modified build of an open-source media player licensed under the GNU General
+Public License, version 2 or later. It is unofficial and isn't made or supported by
+the original developers; it carries no original name or logo as its own. The exact source for each build is the
 release tag of the same version at https://github.com/xbmc/xbmc (for example
 `21.2-Omega`), and every change made to it is in this folder. ANDRCOOKS is
-based on Umbrella (GPL-3.0); the skin is based on Umbrestuary and Estuary.
+based on an upstream add-on (GPL-3.0); the skin is based on upstream skins.
+License files and credits are kept with the add-ons.
