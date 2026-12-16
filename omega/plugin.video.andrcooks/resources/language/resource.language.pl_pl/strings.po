@@ -219,7 +219,7 @@ msgid "[B]SETTINGS[/B] : Downloads"
 msgstr "[B]USTAWIENIA[/B] : Pobieranie"
 
 msgctxt "#32049"
-msgid "[B]UMBRELLA[/B] : Viewtypes"
+msgid "[B]ANDRCOOKS[/B] : Viewtypes"
 msgstr "[B]JAD[/B] : Styl wyświetlania"
 
 msgctxt "#32050"
@@ -355,8 +355,8 @@ msgid "Trakt: Scrobble Reset"
 msgstr "Trakt: Resetowanie Scrobble"
 
 msgctxt "#32083"
-msgid "Clean Settings file: [B]UMBRELLA[/B] and [B]umbrellascrapers[/B]"
-msgstr "Plik czystych ustawień: [B]UMBRELLA[/B] i [B]umbrellascrapers[/B]"
+msgid "Clean Settings file: [B]ANDRCOOKS[/B] and [B]umbrellascrapers[/B]"
+msgstr "Plik czystych ustawień: [B]ANDRCOOKS[/B] i [B]umbrellascrapers[/B]"
 
 msgctxt "#32084"
 msgid "{} Obsolete Settings Entries Removed"
@@ -1226,7 +1226,7 @@ msgid "Providers Language"
 msgstr "Język źródeł"
 
 msgctxt "#32361"
-msgid "[B]UMBRELLA[/B] : Reset View Types"
+msgid "[B]ANDRCOOKS[/B] : Reset View Types"
 msgstr "[B]JAD[/B] : Resetuj typy widoków"
 
 msgctxt "#32362"
@@ -2006,24 +2006,24 @@ msgid "Are you sure?"
 msgstr "Jesteś pewien?"
 
 msgctxt "#32556"
-msgid "[B]UMBRELLA[/B] : Library"
-msgstr "[B]UMBRELLA[/B] : Biblioteka"
+msgid "[B]ANDRCOOKS[/B] : Library"
+msgstr "[B]ANDRCOOKS[/B] : Biblioteka"
 
 msgctxt "#32557"
 msgid "[B]LIBRARY[/B] : Settings"
 msgstr "[B]BIBLIOTEKA[/B] : Ustawienia"
 
 msgctxt "#32558"
-msgid "[B]UMBRELLA[/B] : Update library..."
-msgstr "[B]UMBRELLA[/B] : Aktualizowanie biblioteki..."
+msgid "[B]ANDRCOOKS[/B] : Update library..."
+msgstr "[B]ANDRCOOKS[/B] : Aktualizowanie biblioteki..."
 
 msgctxt "#32559"
-msgid "[B]UMBRELLA[/B] : Movie folder..."
-msgstr "[B]UMBRELLA[/B] : Folder filmów..."
+msgid "[B]ANDRCOOKS[/B] : Movie folder..."
+msgstr "[B]ANDRCOOKS[/B] : Folder filmów..."
 
 msgctxt "#32560"
-msgid "[B]UMBRELLA[/B] : TV folder..."
-msgstr "[B]UMBRELLA[/B] : Folder telewizji..."
+msgid "[B]ANDRCOOKS[/B] : TV folder..."
+msgstr "[B]ANDRCOOKS[/B] : Folder telewizji..."
 
 msgctxt "#32561"
 msgid "[B]TRAKT[/B] : Import Collection..."
@@ -2182,7 +2182,7 @@ msgid "[COLOR %s][I]New search...[/I][/COLOR]"
 msgstr "[COLOR %s][I]Nowe wyszukiwanie...[/I][/COLOR]"
 
 msgctxt "#32604"
-msgid "[B]UMBRELLA[/B] : Clear search history..."
+msgid "[B]ANDRCOOKS[/B] : Clear search history..."
 msgstr "[B]JAD[/B] : Wyczyść historię wyszukiwania..."
 
 msgctxt "#32605"
@@ -2242,8 +2242,8 @@ msgid "kodi.Log"
 msgstr "kodi.Log"
 
 msgctxt "#32619"
-msgid "umbrella.log"
-msgstr "umbrella.log"
+msgid "ANDRCOOKS add-on log"
+msgstr "ANDRCOOKS add-on log"
 
 msgctxt "#32620"
 msgid "Clear [COLOR yellow]Metadata[/COLOR] and [COLOR yellow]Cache[/COLOR]."
@@ -2330,7 +2330,7 @@ msgid "Provider filters"
 msgstr "Filtry dostawców"
 
 msgctxt "#32643"
-msgid "[B]UMBRELLA[/B]: Settings"
+msgid "[B]ANDRCOOKS[/B]: Settings"
 msgstr "[B]Jad[/B]: Ustawienia"
 
 msgctxt "#32644"
@@ -2462,7 +2462,7 @@ msgid "[B]TRAKT[/B] : Import TV Liked List..."
 msgstr "[B]TRAKT[/B] : Importuj listę ulubionych programów telewizyjnych..."
 
 msgctxt "#32676"
-msgid "[B]UMBRELLA[/B] : Clean library..."
+msgid "[B]ANDRCOOKS[/B] : Clean library..."
 msgstr "[B]JAD[/B] : Czysta biblioteka..."
 
 msgctxt "#32677"
@@ -5501,7 +5501,7 @@ msgid "TV Show Search Provider"
 msgstr ""
 
 msgctxt "#40334"
-msgid "Fix Blank Settings: [B]UMBRELLA[/B]"
+msgid "Fix Blank Settings: [B]ANDRCOOKS[/B]"
 msgstr ""
 
 msgctxt "#40335"
@@ -5873,7 +5873,7 @@ msgid "Auto-Retry using all providers if no sources are found."
 msgstr ""
 
 msgctxt "#40406"
-msgid "Make umbrella work properly"
+msgid "Make ANDRCOOKS work properly"
 msgstr ""
 
 msgctxt "#40407"

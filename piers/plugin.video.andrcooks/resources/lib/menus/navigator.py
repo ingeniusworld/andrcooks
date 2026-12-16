@@ -371,7 +371,7 @@ class Navigator:
 	def _browseForIcon(art_path):
 		import xbmcgui
 		_SKIN = 'special://skin/'
-		choice = control.selectDialog(['Browse for Image', 'Enter URL', 'Umbrella Icons'], heading='Select Icon')
+		choice = control.selectDialog(['Browse for Image', 'Enter URL', 'ANDRCOOKS Icons'], heading='Select Icon')
 		if choice < 0:
 			return None
 		if choice == 0:
@@ -1192,7 +1192,7 @@ class Navigator:
 			if multi_context:
 				for ctx_label, ctx_action in multi_context:
 					cm.append((ctx_label, 'RunPlugin(plugin://plugin.video.andrcooks/?action=%s)' % ctx_action))
-			cm.append(('[COLOR %s]Umbrella Settings[/COLOR]' % self.highlight_color, 'RunPlugin(plugin://plugin.video.andrcooks/?action=tools_openSettings)'))
+			cm.append(('[COLOR %s]ANDRCOOKS Settings[/COLOR]' % self.highlight_color, 'RunPlugin(plugin://plugin.video.andrcooks/?action=tools_openSettings)'))
 			item = control.item(label=name, offscreen=True)
 			item.addContextMenuItems(cm)
 			if isPlayable: item.setProperty('IsPlayable', 'true')

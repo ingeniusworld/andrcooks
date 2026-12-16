@@ -130,7 +130,7 @@ def view_LogFile(name):
 		f = open(log_file, 'r', encoding='utf-8', errors='ignore')
 		text = f.read()
 		f.close()
-		heading = '[B]%s -  LogFile[/B]' % name
+		heading = '[B]%s -  LogFile[/B]' % ('ANDRCOOKS' if name.lower() == 'umbrella' else name)
 		windows = TextViewerXML('textviewer.xml', addonPath('plugin.video.andrcooks'), heading=heading, text=text)
 		windows.run()
 		del windows

@@ -171,7 +171,7 @@ def show_artwork_window(**kwargs):
 	global thumb, poster, fanart, landscape, banner, clearart, clearlogo, discart, keyart
 
 	mediatype = kwargs.get('mediatype', '')
-	heading = kwargs.get('heading', 'Umbrella Art')
+	heading = kwargs.get('heading', 'ANDRCOOKS Art')
 	artworkType = kwargs.get('artworktype', '')
 	imdb = kwargs.get('imdb', '')
 	tmdb = kwargs.get('tmdb', '')

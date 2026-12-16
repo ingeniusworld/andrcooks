@@ -339,7 +339,7 @@ class CPaths:
         action_choice = self.manage_action(cpath_setting, context)
         if action_choice == "clear_path":
             self.make_default_xml()
-            dialog.ok("Umbrestuary", "Path cleared")
+            dialog.ok("ANDRCOOKS", "Path cleared")
             return None
         if action_choice is None:
             return None
@@ -474,7 +474,7 @@ class CPaths:
             parts = cpath_setting.split(".")
             current_order = int(parts[-1])
             if len(parts) < 3 or not parts[-1].isdigit():
-                dialog.ok("Umbrestuary", "Cannot move this widget")
+                dialog.ok("ANDRCOOKS", "Cannot move this widget")
                 return None
             if current_order == 1 and action == "move_up":
                 new_order = max_widgets
@@ -501,7 +501,7 @@ class CPaths:
                         cpath_setting, cpath_path, cpath_header, "", ""
                     )
                     self.make_main_menu_xml(self.fetch_current_cpaths())
-                    dialog.ok("Umbrestuary", "Main menu remade")
+                    dialog.ok("ANDRCOOKS", "Main menu remade")
         elif action == "rename_path":
             result = self.fetch_one_cpath(cpath_setting)
             if not result:
@@ -566,7 +566,7 @@ class CPaths:
             self.remove_cpath_from_database(cpath_setting)
             if context == "main_menu":
                 self.make_default_xml()
-                dialog.ok("Umbrestuary", "Path cleared")
+                dialog.ok("ANDRCOOKS", "Path cleared")
         return None
 
     def swap_widgets(self, parts, current_order, new_order):
@@ -701,7 +701,7 @@ def remake_all_cpaths(silent=False):
     ):
         CPaths(item).remake_main_menus()
     if not silent:
-        xbmcgui.Dialog().ok("Umbrestuary", "Menus and widgets remade")
+        xbmcgui.Dialog().ok("ANDRCOOKS", "Menus and widgets remade")
 
 
 def starting_widgets():

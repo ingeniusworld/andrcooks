@@ -3358,7 +3358,7 @@ class Episodes:
 											sysaddon, systitle, year, imdb, tmdb, tvdb, season, episode, systvshowtitle, syspremiered, sysmeta)))
 				cm.append(('Customize Artwork', 'RunPlugin(%s?action=customizeArt&mediatype=%s&imdb=%s&tmdb=%s&tvdb=%s&season=%s&episode=%s&thumb=%s&poster=%s&fanart=%s&landscape=%s&banner=%s&clearart=%s&clearlogo=%s)' % (sysaddon, 'episode', imdb, tmdb, tvdb, season, episode, thumb, season_poster, fanart, landscape, banner, clearart, clearlogo)))
 				cm.append((clearSourcesMenu, 'RunPlugin(%s?action=cache_clearSources)' % sysaddon))
-				cm.append(('[COLOR %s]Umbrella Settings[/COLOR]' % self.highlight_color, 'RunPlugin(%s?action=tools_openSettings)' % sysaddon))
+				cm.append(('[COLOR %s]ANDRCOOKS Settings[/COLOR]' % self.highlight_color, 'RunPlugin(%s?action=tools_openSettings)' % sysaddon))
 ####################################
 				if trailer: meta.update({'trailer': trailer}) # removed temp so it's not passed to CM items, only infoLabels for skin
 				else: meta.update({'trailer': '%s?action=play_Trailer&type=%s&name=%s&year=%s&imdb=%s' % (sysaddon, 'show', syslabelProgress, year, imdb)})
@@ -3500,7 +3500,7 @@ class Episodes:
 				except: pass
 				cm = []
 				if queue: cm.append((queueMenu, 'RunPlugin(plugin://plugin.video.andrcooks/?action=playlist_QueueItem)'))
-				cm.append(('[COLOR %s]Umbrella Settings[/COLOR]' % self.highlight_color, 'RunPlugin(plugin://plugin.video.andrcooks/?action=tools_openSettings)'))
+				cm.append(('[COLOR %s]ANDRCOOKS Settings[/COLOR]' % self.highlight_color, 'RunPlugin(plugin://plugin.video.andrcooks/?action=tools_openSettings)'))
 				item = control.item(label=name, offscreen=True)
 				item.setArt({'icon': icon, 'poster': poster, 'thumb': poster, 'fanart': control.addonFanart(), 'banner': poster})
 				#item.setInfo(type='video', infoLabels={'plot': name})

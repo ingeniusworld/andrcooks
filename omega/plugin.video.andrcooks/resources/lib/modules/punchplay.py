@@ -285,7 +285,7 @@ def _pages(path):
 def _offer_provider_selection():
     if not control.yesnoDialog(
             'Use PunchPlay for watched history, watched indicators, and playback scrobbling?',
-            '', '', 'Umbrella - PunchPlay', 'No', 'Yes'):
+            '', '', 'ANDRCOOKS - PunchPlay', 'No', 'Yes'):
         return False
     control.homeWindow.setProperty('umbrella.updateSettings', 'false')
     try:
@@ -301,7 +301,7 @@ def _offer_provider_selection():
 
 def punchplayAuth(fromSettings=0):
     if not _credentials()['client_id']:
-        control.okDialog(title='PunchPlay', message='The Umbrella PunchPlay client ID has not been configured in punchplay.py.')
+        control.okDialog(title='PunchPlay', message='The ANDRCOOKS PunchPlay client ID has not been configured in punchplay.py.')
         return
     dialog = control.progressDialog
     try:
@@ -314,11 +314,11 @@ def punchplayAuth(fromSettings=0):
             from resources.lib.modules import tools
             qr = tools.make_qr(device.get('verification_uri_complete') or device['verification_uri'], 'punchplay_qr.png')
         if qr:
-            dialog = control.getProgressWindow('Umbrella - PunchPlay', qr, 1)
+            dialog = control.getProgressWindow('ANDRCOOKS - PunchPlay', qr, 1)
             dialog.set_controls()
             dialog.update(0, message)
         else:
-            dialog.create('Umbrella - PunchPlay', message)
+            dialog.create('ANDRCOOKS - PunchPlay', message)
         result = None
         while time.time() < expires and not dialog.iscanceled():
             if control.monitor.waitForAbort(interval):
@@ -1305,7 +1305,7 @@ def sync_playbackProgress(activities=None, forced=False):
 
 def force_punchplaySync():
     dialog = control.progressDialog
-    dialog.create('Umbrella - PunchPlay', 'Syncing PunchPlay...')
+    dialog.create('ANDRCOOKS - PunchPlay', 'Syncing PunchPlay...')
     try:
         if sync_account(True, lambda phase, *args: dialog.update(0, phase)):
             _notify('PunchPlay sync complete')
@@ -1329,7 +1329,7 @@ def manager(name, imdb=None, tvdb=None, tmdb=None, season=None, episode=None,
                     ('Set watch status', 'status'), ('Set rating', 'rating'),
                     ('Add to favourites', 'favourite_add'), ('Remove from favourites', 'favourite_remove')]
     control.hide()
-    select = control.selectDialog([a[0] for a in actions], heading='Umbrella - PunchPlay')
+    select = control.selectDialog([a[0] for a in actions], heading='ANDRCOOKS - PunchPlay')
     if select < 0:
         return
     action = actions[select][1]

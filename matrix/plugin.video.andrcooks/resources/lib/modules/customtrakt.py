@@ -285,7 +285,7 @@ def re_auth(headers):
 				if status_code in ('401', '403'):
 					control.notification(
 						title=getCustomServiceName(),
-						message='Authorization expired. Please re-authorize in Umbrella settings.',
+						message='Authorization expired. Please re-authorize in ANDRCOOKS settings.',
 						icon=custom_icon)
 					_clear_custom_auth_settings()
 				_reauth_failed = True

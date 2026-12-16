@@ -1,3 +1,6 @@
+[B]Update - v6.8.09 - Dec 16th, 2026[/B]
+--[Change] Menus, pop-ups, dialog titles and the log and changelog viewers now say ANDRCOOKS instead of Umbrella. The credits to Umbrella stay, and the names sent to Real-Debrid, Trakt and other services are unchanged, so existing sign-ins keep working.
+
 [B]Update - v6.8.08 - Dec 11th, 2026[/B]
 --[Fix] The External Providers note no longer opens on first start, since CocoScrapers is already turned on. It still shows if external providers are off. Its title now says ANDRCOOKS.
 --[Fix] The Real-Debrid sign-in box no longer stays open after you enter the code. A dropped or slow connection while you are away in the browser no longer stops the sign-in, and the box closes when the code expires.

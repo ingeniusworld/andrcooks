@@ -219,7 +219,7 @@ msgid "[B]SETTINGS[/B] : Downloads"
 msgstr ""
 
 msgctxt "#32049"
-msgid "[B]UMBRELLA[/B] : Viewtypes"
+msgid "[B]ANDRCOOKS[/B] : Viewtypes"
 msgstr ""
 
 msgctxt "#32050"
@@ -355,7 +355,7 @@ msgid "Trakt: Scrobble Reset"
 msgstr ""
 
 msgctxt "#32083"
-msgid "Clean Settings file: [B]UMBRELLA[/B]"
+msgid "Clean Settings file: [B]ANDRCOOKS[/B]"
 msgstr ""
 
 msgctxt "#32084"
@@ -1207,7 +1207,7 @@ msgid "Providers Language"
 msgstr ""
 
 msgctxt "#32361"
-msgid "[B]UMBRELLA[/B] : Reset View Types"
+msgid "[B]ANDRCOOKS[/B] : Reset View Types"
 msgstr ""
 
 msgctxt "#32362"
@@ -1879,7 +1879,7 @@ msgid "Are you sure?"
 msgstr ""
 
 msgctxt "#32556"
-msgid "[B]UMBRELLA[/B] : Library"
+msgid "[B]ANDRCOOKS[/B] : Library"
 msgstr ""
 
 msgctxt "#32557"
@@ -1887,15 +1887,15 @@ msgid "[B]LIBRARY[/B] : Settings"
 msgstr ""
 
 msgctxt "#32558"
-msgid "[B]UMBRELLA[/B] : Update library..."
+msgid "[B]ANDRCOOKS[/B] : Update library..."
 msgstr ""
 
 msgctxt "#32559"
-msgid "[B]UMBRELLA[/B] : Movie folder..."
+msgid "[B]ANDRCOOKS[/B] : Movie folder..."
 msgstr ""
 
 msgctxt "#32560"
-msgid "[B]UMBRELLA[/B] : TV folder..."
+msgid "[B]ANDRCOOKS[/B] : TV folder..."
 msgstr ""
 
 msgctxt "#32561"
@@ -2004,7 +2004,7 @@ msgid "[COLOR %s][I]New search...[/I][/COLOR]"
 msgstr ""
 
 msgctxt "#32604"
-msgid "[B]UMBRELLA[/B] : Clear search history..."
+msgid "[B]ANDRCOOKS[/B] : Clear search history..."
 msgstr ""
 
 msgctxt "#32605"
@@ -2056,7 +2056,7 @@ msgid "kodi.log"
 msgstr ""
 
 msgctxt "#32619"
-msgid "umbrella.log"
+msgid "ANDRCOOKS add-on log"
 msgstr ""
 
 msgctxt "#32620"
@@ -2108,7 +2108,7 @@ msgid "Provider filters"
 msgstr ""
 
 msgctxt "#32643"
-msgid "[B]UMBRELLA[/B]: Settings"
+msgid "[B]ANDRCOOKS[/B]: Settings"
 msgstr ""
 
 msgctxt "#32644"
@@ -2232,7 +2232,7 @@ msgid "[B]TRAKT[/B] : Import TV Liked List..."
 msgstr ""
 
 msgctxt "#32676"
-msgid "[B]UMBRELLA[/B] : Clean library..."
+msgid "[B]ANDRCOOKS[/B] : Clean library..."
 msgstr ""
 
 msgctxt "#32677"
@@ -4200,7 +4200,7 @@ msgid "TV Show Search Provider"
 msgstr ""
 
 msgctxt "#40334"
-msgid "Fix Blank Settings: [B]UMBRELLA[/B]"
+msgid "Fix Blank Settings: [B]ANDRCOOKS[/B]"
 msgstr ""
 
 msgctxt "#40335"
@@ -4572,7 +4572,7 @@ msgid "Auto-Retry using all providers if no sources are found."
 msgstr ""
 
 msgctxt "#40406"
-msgid "Make umbrella work properly"
+msgid "Make ANDRCOOKS work properly"
 msgstr ""
 
 msgctxt "#40407"

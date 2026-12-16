@@ -253,7 +253,7 @@ def _scrobLogin(silent=False):
 			return None
 		if data.get('requires_2fa'):
 			if not silent:
-				control.dialog.ok('Scrob', 'This Scrob account has two-factor authentication enabled. Umbrella cannot complete a 2FA login, so username/password-only features (mark unwatched, list management) will not be available. Scrobbling, watched history, and marking items watched will still work normally via the API key.')
+				control.dialog.ok('Scrob', 'This Scrob account has two-factor authentication enabled. ANDRCOOKS cannot complete a 2FA login, so username/password-only features (mark unwatched, list management) will not be available. Scrobbling, watched history, and marking items watched will still work normally via the API key.')
 			log_utils.log('SCROB: account has 2FA enabled - JWT features unavailable', level=log_utils.LOGWARNING)
 			return None
 		token = data.get('access_token')
