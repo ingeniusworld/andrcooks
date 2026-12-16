@@ -74,7 +74,7 @@ def _tokens(data, base, client, generation=None):
     if not data.get('access_token') or not data.get('refresh_token') or str(data.get('token_type', '')).lower() != 'bearer':
         raise AuthError('Floppy returned incomplete OAuth credentials.')
     if not set(SCOPES.split()).issubset(str(data.get('scope') or '').split()):
-        raise AuthError('Floppy did not grant all permissions required by Umbrella. Please authorize again.')
+        raise AuthError('Floppy did not grant all permissions required by ANDRCOOKS. Please authorize again.')
     lifetime = int(data.get('expires_in') or 0)
     if lifetime <= 0: raise AuthError('Floppy returned an invalid OAuth expiry.')
     return dict(server=base, client_id=client, access_token=data['access_token'],
@@ -137,7 +137,7 @@ def begin(base, session):
     if response.status_code != 200 or DEVICE_GRANT not in metadata.get('grant_types_supported', []):
         raise AuthError('This Floppy server does not advertise OAuth device authorization. Update Floppy or use the API-key connection.')
     if not set(SCOPES.split()).issubset(metadata.get('scopes_supported', [])):
-        raise AuthError('This Floppy server does not support all OAuth permissions required by Umbrella.')
+        raise AuthError('This Floppy server does not support all OAuth permissions required by ANDRCOOKS.')
     endpoints = {key: _endpoint(root, metadata.get(key) or '') for key in
                  ('registration_endpoint', 'device_authorization_endpoint', 'token_endpoint', 'revocation_endpoint')}
     try: client = _load('floppy.oauth.client')
@@ -147,7 +147,7 @@ def begin(base, session):
             response = _post(session, endpoints['registration_endpoint'], {'client_name': 'Umbrella'})
             data = _json(response)
             if response.status_code != 201 or not data.get('client_id'):
-                raise AuthError('Unable to register Umbrella with Floppy. Please try again later.')
+                raise AuthError('Unable to register ANDRCOOKS with Floppy. Please try again later.')
             client = dict(server=base, client_id=data['client_id'])
             _save('floppy.oauth.client', client)
         response = _post(session, endpoints['device_authorization_endpoint'], dict(client_id=client['client_id'], scope=SCOPES))
@@ -222,7 +222,7 @@ def authorize(base, session):
             from resources.lib.modules import tools
             qr = tools.make_qr(device.get('verification_uri_complete') or device['verification_uri'], 'floppy_qr.png')
             if qr:
-                qr_dialog = control.getProgressWindow('Umbrella - Floppy', qr, 1)
+                qr_dialog = control.getProgressWindow('ANDRCOOKS - Floppy', qr, 1)
                 qr_dialog.set_controls()
                 qr_message = 'Scan the QR code or ' + message[0].lower() + message[1:]
                 qr_dialog.update(0, qr_message)
@@ -232,7 +232,7 @@ def authorize(base, session):
                 try: qr_dialog.close()
                 except Exception: pass
         if dialog is control.progressDialog:
-            dialog.create('Umbrella - Floppy', message)
+            dialog.create('ANDRCOOKS - Floppy', message)
         while time.monotonic() < expires and not dialog.iscanceled():
             if control.monitor.waitForAbort(interval): return False
             if dialog.iscanceled(): return False

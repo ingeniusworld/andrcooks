@@ -63,7 +63,7 @@ class SPaths:
 
     def remove_all_spaths(self):
         dialog = xbmcgui.Dialog()
-        title = "Umbrestuary"
+        title = "ANDRCOOKS"
         prompt = "Are you sure you want to clear all search history? Once cleared, these items cannot be recovered. Proceed?"
         self.fetch_all_spaths()
         if dialog.yesno(title, prompt):
@@ -194,4 +194,4 @@ def remake_all_spaths(silent=False):
     for item in "search_history":
         SPaths(item).remake_search_history()
     if not silent:
-        xbmcgui.Dialog().ok("Umbrestuary", "Search history remade")
+        xbmcgui.Dialog().ok("ANDRCOOKS", "Search history remade")

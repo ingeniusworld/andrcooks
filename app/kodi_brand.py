@@ -143,41 +143,21 @@ def rename_in_strings(tree, app_name):
 # text, how many times it appears; the build stops if a count changes, so an
 # add-on update can't slip one past.
 APP_TEXT = [
-    ("plugin.video.andrcooks", "**/*.py", "[COLOR %s]Umbrella[/COLOR]", "[COLOR %s]{app}[/COLOR]", 1),
-    ("plugin.video.andrcooks", "**/*.py", "[COLOR %s]Umbrella Settings[/COLOR]", "[COLOR %s]{app} Settings[/COLOR]", 10),
-    ("plugin.video.andrcooks", "**/*.py", "heading='Umbrella'", "heading='{app}'", 3),
-    ("plugin.video.andrcooks", "**/*.py", "kwargs.get('heading','Umbrella')", "kwargs.get('heading','{app}')", 1),
-    ("plugin.video.andrcooks", "**/*.py", "'Umbrella Art'", "'{app} Art'", 1),
-    ("plugin.video.andrcooks", "**/*.py", "'Umbrella Icons'", "'{app} Icons'", 1),
-    ("plugin.video.andrcooks", "**/*.py", "'Umbrella - PunchPlay'", "'{app} - PunchPlay'", 5),
-    ("plugin.video.andrcooks", "**/*.py", "'Umbrella - Floppy'", "'{app} - Floppy'", 2),
+    # The Umbrella and Umbrestuary words on these screens were changed to
+    # ANDRCOOKS in the add-on itself (6.8.09, skin 1.0.1, helper 0.6.18).
+    # What is left here is Kodi's name, which the Kodi add-on keeps.
     ("plugin.video.andrcooks", "**/*.py", "heading='Kodi Commands'", "heading='{app} Commands'", 1),
     ("plugin.video.andrcooks", "**/*.py", "'Quit Kodi'", "'Quit {app}'", 1),
-    ("plugin.video.andrcooks", "**/*.py", "folderName='Umbrella'", "folderName='{app}'", 2),
-    ("plugin.video.andrcooks", "**/*.py", "'[B]%s -  v%s - ChangeLog[/B]' % (name, addon_version)",
-     "'[B]%s -  v%s - ChangeLog[/B]' % ('{app}', addon_version)", 1),
-    ("plugin.video.andrcooks", "**/*.py", "heading = '[B]%s -  LogFile[/B]' % name",
+    ("plugin.video.andrcooks", "**/*.py", "heading = '[B]%s -  LogFile[/B]' % ('ANDRCOOKS' if name.lower() == 'umbrella' else name)",
      "heading = '[B]%s -  LogFile[/B]' % ('{app}' if name.lower() == 'kodi' else '{app} Add-on')", 1),
-    ("plugin.video.andrcooks", "**/*.py", "re-authorize in Umbrella settings", "re-authorize in {app} settings", 1),
-    ("plugin.video.andrcooks", "**/*.py", "Umbrella cannot complete a 2FA login", "{app} cannot complete a 2FA login", 1),
-    ("plugin.video.andrcooks", "**/*.py", "The Umbrella PunchPlay client ID", "The {app} PunchPlay client ID", 1),
-    ("plugin.video.andrcooks", "**/*.py", "Unable to register Umbrella with Floppy", "Unable to register {app} with Floppy", 1),
-    ("plugin.video.andrcooks", "**/*.py", "permissions required by Umbrella.", "permissions required by {app}.", 2),
     ("plugin.video.andrcooks", "**/*.py", "do not exist in Kodi Sources.  Would you like to run full setup of Library Folders to Kodi Sources now?",
      "do not exist in your video sources.  Would you like to run full setup of Library Folders to your video sources now?", 1),
     ("plugin.video.andrcooks", "**/*.py", "'Kodi or the download worker stopped", "'{app} or the download worker stopped", 1),
-    ("skin.andrcooks", "xml/Custom_1117_ExtraInfoContent.xml", "to work for Umbrella.", "to work for {app}.", 1),
-    ("skin.andrcooks", "xml/Custom_1117_ExtraInfoContent.xml", "path you like within Umbrella.", "path you like within {app}.", 1),
     ("skin.andrcooks", "xml/Custom_1117_ExtraInfoContent.xml", "How to fix Kodi crashes", "How to fix {app} crashes", 1),
-    ("skin.andrcooks", "xml/Custom_1117_ExtraInfoContent.xml", "go into the Umbrella addon", "go into the {app} addon", 1),
     # System info > Privacy policy shows Kodi's own policy, which is not the
     # app's to rebrand, so the app leaves that page out.
     ("skin.andrcooks", "xml/SettingsSystemInfo.xml", "<description>Button Privacy policy</description>",
      "<description>Button Privacy policy</description>\n\t\t\t\t\t<visible>false</visible>", 1),
-    ("script.umbrestuary.helper", "addon.xml", 'name="Umbrestuary Helper"', 'name="{app} Skin Helper"', 1),
-    ("script.umbrestuary.helper", "addon.xml", "Umbrestuary Helper for the Umbrestuary Skin.", "Helper for the {app} skin.", 3),
-    ("script.umbrestuary.helper", "**/*.py", 'dialog.ok("Umbrestuary",', 'dialog.ok("{app}",', 4),
-    ("script.umbrestuary.helper", "**/*.py", 'title = "Umbrestuary"', 'title = "{app}"', 1),
 ]
 
 

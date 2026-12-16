@@ -8,7 +8,7 @@ class TextViewerXML(BaseDialog):
 	def __init__(self, *args, **kwargs):
 		BaseDialog.__init__(self, args)
 		self.window_id = 2060
-		self.heading = kwargs.get('heading','Umbrella')
+		self.heading = kwargs.get('heading','ANDRCOOKS')
 		self.text = kwargs.get('text')
 		self.lightordark = getSetting('dialogs.lightordarkmode')
 		self.buttonColor = getSetting('dialogs.button.color')

@@ -662,7 +662,7 @@ def refresh_contextProperties():
 	): homeWindow.setProperty(prop, setting(prop, 'false'))
 	highlight_color = setting('highlight.color')
 	if setting('context.useUmbrellaContext') != 'true': prefix = ''
-	else: prefix = '[B][COLOR %s]Umbrella[/COLOR][/B] - ' % highlight_color
+	else: prefix = '[B][COLOR %s]ANDRCOOKS[/COLOR][/B] - ' % highlight_color
 	homeWindow.setProperty('context.umbrella.showUmbrella', prefix)
 	homeWindow.setProperty('context.umbrella.highlightcolor', highlight_color)
 

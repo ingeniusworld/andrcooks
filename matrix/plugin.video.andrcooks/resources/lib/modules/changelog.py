@@ -20,7 +20,7 @@ def get(name, full=False):
 	f = open(changelog_file, 'r', encoding='utf-8', errors='ignore')
 	text = f.read()
 	f.close()
-	heading = '[B]%s -  v%s - ChangeLog[/B]' % (name, addon_version)
+	heading = '[B]%s -  v%s - ChangeLog[/B]' % ('ANDRCOOKS', addon_version)
 	windows = TextViewerXML('textviewer.xml', addonPath('plugin.video.andrcooks'), heading=heading, text=text)
 	windows.run()
 	del windows
