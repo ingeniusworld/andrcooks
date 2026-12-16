@@ -34,6 +34,9 @@ On Kodi 20 or 21, select "Install From Repository" then ANDRCOOKS Repository the
 
 The ANDRCOOKS skin is based on Umbrestuary by Ivar Brandt, a modified version of the Estuary skin, with a red theme and the ANDRCOOKS logo.
 
+## ANDRCOOKS app (Android and Fire TV)
+A stand-alone ANDRCOOKS app, with the add-on, skin and CocoScrapers already installed, is built from Kodi's Android release. See [app/README.md](app/README.md).
+
 ## Setup Instructions
 
 From the main menu, navigate to Tools > Settings > Trakt
