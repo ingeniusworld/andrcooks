@@ -189,6 +189,7 @@
 				</control>
 				<control type="button" id="100">
 					<description>Button Privacy policy</description>
+					<visible>false</visible>
 					<include content="DefaultSystemSettingsButton">
 						<param name="height" value="85" />
 					</include>

@@ -1,4 +1,4 @@
-<addon id="plugin.video.andrcooks" name="ANDRCOOKS" provider-name="ANDRCOOKS" version="6.8.09">
+<addon id="plugin.video.andrcooks" name="ANDRCOOKS" provider-name="ANDRCOOKS" version="6.8.10">
 	<requires>
 		<import addon="xbmc.python" version="3.0.0" />
 		<import addon="script.module.requests" />
@@ -256,7 +256,7 @@
 	<extension point="xbmc.addon.metadata">
 		<reuselanguageinvoker>true</reuselanguageinvoker>
 		<summary lang="en">[B]ANDRCOOKS[/B] - We do not host any of the contents streamed</summary>
-		<description lang="en">[B]ANDRCOOKS[/B][CR] This addon does not form part of the Kodi Media Centre. Please do not seek assistance with this addon from any of the Official Kodi Support Channels.[CR]The author does not host any of the content in this addon and takes no responsibility for content found.[CR][CR]ANDRCOOKS is based on Umbrella by the Umbrella developers (https://github.com/umbrellaplug/umbrellaplug.github.io), used under the GNU GPL v3.</description>
+		<description lang="en">[B]ANDRCOOKS[/B][CR]The author does not host any of the content in this addon and takes no responsibility for content found.</description>
 		<platform>all</platform>
 		<license>GNU GENERAL PUBLIC LICENSE. Version 3, 29 June 2007</license>
 		<forum />
@@ -271,8 +271,9 @@
 			<screenshot>resources/screenshots/screenshot003.jpg</screenshot>
 		</assets>
 		<news>
-[B]Update - v6.8.04 - Dec 5th, 2026[/B]
---[Fix] AllDebrid playback works again. AllDebrid now gives download links without a file name, and Umbrella rejected every one of them, so it went through all the sources without playing any. Links like these are now accepted from any debrid service, while links to archives and other non-video files are still skipped.
+[B]Update - v6.8.10 - Dec 17th, 2026[/B]
+--[Change] The add-on description is shorter, and the credits now sit at the top of credit.txt, next to the license file.
+--[Change] Menus, settings and messages use plain names for the media player, such as System Commands, Quit App and App log.
 </news>
 	</extension>
 

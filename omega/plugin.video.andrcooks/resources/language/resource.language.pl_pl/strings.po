@@ -451,7 +451,7 @@ msgid "Update Service is disabled. Please enable and try again"
 msgstr "Usługa aktualizacji jest wyłączona. Włącz i spróbuj ponownie"
 
 msgctxt "#32107"
-msgid "Your Library Folders do not exist in Kodi Sources. Please run setup"
+msgid "Your Library Folders do not exist in your video sources. Please run setup"
 msgstr "Usługa aktualizacji jest wyłączona. Włącz i spróbuj ponownie"
 
 msgctxt "#32108"
@@ -463,12 +463,12 @@ msgid "No Episode Updates Found"
 msgstr "Nie znaleziono aktualizacji dotyczących odcinka"
 
 msgctxt "#32110"
-msgid "Restart Kodi for changes is required"
-msgstr "Wymagane jest ponowne uruchomienie Kodi, aby wprowadzić zmiany"
+msgid "Restart the app to apply the changes"
+msgstr ""
 
 msgctxt "#32111"
-msgid "Folders Failed to add to Kodi Sources"
-msgstr "Nie udało się dodać folderów do źródeł Kodi"
+msgid "Folders Failed to add to Video Sources"
+msgstr ""
 
 msgctxt "#32112"
 msgid "Library Auto Update Service is now turned off"
@@ -487,8 +487,8 @@ msgid "Error Cleaning Settings.xml. Old settings.xml files Restored."
 msgstr "Błąd czyszczenia Settings.xml. Przywrócono stare pliki settings.xml."
 
 msgctxt "#32116"
-msgid "This feature is only supported in kodi 18 and beyond"
-msgstr "Ta funkcja jest obsługiwana tylko w kodi 18 i nowszych"
+msgid "This feature is only supported in version 18 and beyond"
+msgstr ""
 
 msgctxt "#32117"
 msgid "Added to Favorites"
@@ -815,12 +815,12 @@ msgid "Write ANDRCOOKS log in reverse order"
 msgstr "Zapisz dziennik ANDRCOOKS w odwrotnej kolejności"
 
 msgctxt "#32198"
-msgid "[B]Kodi - Upload log file to pastebin[/B]"
-msgstr "[B]Kodi – Prześlij plik dziennika do pastebin[/B]"
+msgid "[B]App - Upload log file to pastebin[/B]"
+msgstr ""
 
 msgctxt "#32199"
-msgid "Kodi log file uploaded to:"
-msgstr "Plik dziennika Kodi przesłany do:"
+msgid "App log file uploaded to:"
+msgstr ""
 
 msgctxt "#32200"
 msgid "check title"
@@ -1910,8 +1910,8 @@ msgid "[B]umbrellascrapers - Show Changelog[/B]"
 msgstr "[B]umbrellascrapers - Pokaż listę zmian[/B]"
 
 msgctxt "#32532"
-msgid "[B]View Kodi Log File[/B]"
-msgstr "[B]Wyświetl plik dziennika Kodi[/B]"
+msgid "[B]View App Log File[/B]"
+msgstr ""
 
 msgctxt "#32533"
 msgid ""
@@ -2238,8 +2238,8 @@ msgid "Logging Location"
 msgstr "Lokalizacja rejestrowania"
 
 msgctxt "#32618"
-msgid "kodi.Log"
-msgstr "kodi.Log"
+msgid "App log"
+msgstr ""
 
 msgctxt "#32619"
 msgid "ANDRCOOKS add-on log"
@@ -2342,8 +2342,8 @@ msgid "Auto Trakt Collections Syncing"
 msgstr "Synchronizacja kolekcji Auto Trakt"
 
 msgctxt "#32646"
-msgid "Sync on Kodi Start"
-msgstr "Synchronizuj w Kodi Start"
+msgid "Sync on App Start"
+msgstr ""
 
 msgctxt "#32647"
 msgid "Schedule Updates Every - Hour/s"
@@ -2466,8 +2466,8 @@ msgid "[B]ANDRCOOKS[/B] : Clean library..."
 msgstr "[B]JAD[/B] : Czysta biblioteka..."
 
 msgctxt "#32677"
-msgid "Add folders to Kodi Sources Now..."
-msgstr "Dodaj foldery do źródeł Kodi teraz..."
+msgid "Add folders to Video Sources Now..."
+msgstr ""
 
 msgctxt "#32678"
 msgid "Updated TV Show title"
@@ -3155,8 +3155,8 @@ msgstr ""
 
 
 msgctxt "#33942"
-msgid "The ANDRCOOKS library path does not appear in the Kodi file sources and automatic library updates are therefore not possible. Please manually add the library path from ANDRCOOKS's settings to the Kodi file sources. If the path in the settings were not changed, ANDRCOOKS will use a directory in the addon profile to store library data."
-msgstr "Ścieżka biblioteki ANDRCOOKS nie pojawia się w źródłach plików Kodi, dlatego automatyczne aktualizacje bibliotek nie są możliwe. Proszę ręcznie dodać ścieżkę biblioteki z ustawień ANDRCOOKS do źródeł plików Kodi. Jeśli ścieżka w ustawieniach nie została zmieniona, ANDRCOOKS użyje katalogu w profilu dodatku do przechowywania danych biblioteki."
+msgid "The ANDRCOOKS library path does not appear in your video sources and automatic library updates are therefore not possible. Please manually add the library path from ANDRCOOKS's settings to your video sources. If the path in the settings were not changed, ANDRCOOKS will use a directory in the addon profile to store library data."
+msgstr ""
 
 
 
@@ -4465,7 +4465,7 @@ msgid "Authorization"
 msgstr ""
 
 msgctxt "#40122"
-msgid "Launch ANDRCOOKS on Kodi Start"
+msgid "Launch ANDRCOOKS on App Start"
 msgstr ""
 
 msgctxt "#40123"
@@ -5753,7 +5753,7 @@ msgid "Hidden"
 msgstr ""
 
 msgctxt "#40397"
-msgid "Use Full Context Menu in Widgets (Kodi 20 Only)"
+msgid "Use Full Context Menu in Widgets (Version 20 Only)"
 msgstr ""
 
 msgctxt "#40398"
@@ -7336,7 +7336,7 @@ msgid "Apply this settings backup? Accounts not included in the backup will be k
 msgstr ""
 
 msgctxt "#40834"
-msgid "Settings imported. Restart Kodi to apply all changes. Transferred accounts may need authorization again if the service rejects their saved session."
+msgid "Settings imported. Restart the app to apply all changes. Transferred accounts may need authorization again if the service rejects their saved session."
 msgstr ""
 
 msgctxt "#40835"
@@ -7472,7 +7472,7 @@ msgid "Download Manager"
 msgstr ""
 
 msgctxt "#40868"
-msgid "View download progress and recent results. Select a download to cancel, remove or resume it when supported. Resume requires a local partial file and a valid server link, and remains available after Kodi restarts."
+msgid "View download progress and recent results. Select a download to cancel, remove or resume it when supported. Resume requires a local partial file and a valid server link, and remains available after the app restarts."
 msgstr ""
 
 msgctxt "#40869"

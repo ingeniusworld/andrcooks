@@ -354,7 +354,7 @@ msgid "Channel options"
 msgstr "Настройки на канала"
 
 msgctxt "#31098"
-msgid "Select your Kodi user profile[CR]to login and continue"
+msgid "Select your user profile[CR]to login and continue"
 msgstr "Изберете потребителски профил,[CR]за да продължите"
 
 #. viewtype name
@@ -435,7 +435,7 @@ msgid "Enter add-on browser"
 msgstr "Браузър за добавки"
 
 msgctxt "#31119"
-msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your Kodi experience."
+msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your experience."
 msgstr "Не сте инсталирали добавки. Можете да прегледате наличните, за инсталиране, добавки посредством браузъра за добавки."
 
 msgctxt "#31120"
@@ -531,8 +531,8 @@ msgid "Play speed"
 msgstr "Скорост на възпроизвеждане"
 
 msgctxt "#31143"
-msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it. Please visit http://kodi.wiki/view/PVR to learn more."
-msgstr "Все още няма настроен ПВР. За да използвате ПВР, изберете добавка за ПВР и я настройте. Можете да прегледате http://kodi.wiki/view/PVR за повече информация."
+msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it."
+msgstr ""
 
 msgctxt "#31144"
 msgid "Enter add-on browser"
