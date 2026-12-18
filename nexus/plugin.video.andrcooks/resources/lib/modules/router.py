@@ -1601,7 +1601,7 @@ def router(argv2):
 			cleared = log_utils.clear_logFile()
 			if cleared == 'canceled': return
 			elif cleared: control.notification(message='ANDRCOOKS Log File Successfully Cleared')
-			else: control.notification(message='Error clearing ANDRCOOKS Log File, see kodi.log for more info')
+			else: control.notification(message='Error clearing ANDRCOOKS Log File, see the app log for more info')
 		elif action == 'tools_viewLogFile':
 			from resources.lib.modules import log_utils
 			log_utils.view_LogFile(name)

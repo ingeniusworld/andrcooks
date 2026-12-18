@@ -354,8 +354,8 @@ msgid "Channel options"
 msgstr "Možnosti kanálu"
 
 msgctxt "#31098"
-msgid "Select your Kodi user profile[CR]to login and continue"
-msgstr "Zvoľte si profil používateľa Kodi[CR]pre prihlásenie a pokračovanie"
+msgid "Select your user profile[CR]to login and continue"
+msgstr ""
 
 #. viewtype name
 msgctxt "#31099"
@@ -435,8 +435,8 @@ msgid "Enter add-on browser"
 msgstr "Vstúpiť do prehliadača doplnkov"
 
 msgctxt "#31119"
-msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your Kodi experience."
-msgstr "Zatiaľ nemáte nainštalované žiadne doplnky. Navštívte náš prehliadač doplnkov, preskúmajte našu kolekciu a vylepšite si váš zážitok s Kodi."
+msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your experience."
+msgstr ""
 
 msgctxt "#31120"
 msgid "You did not set up a weather provider yet. In order to view weather information, choose a weather provider and set up your location."
@@ -531,8 +531,8 @@ msgid "Play speed"
 msgstr "Rýchlosť prehrávania"
 
 msgctxt "#31143"
-msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it. Please visit http://kodi.wiki/view/PVR to learn more."
-msgstr "Nenastavili ste PVR. Aby ste mohli používať PVR, vyberte si doplnok PVR klienta a nakonfigurujte ho. Navštívte http://kodi.wiki/view/PVR pre viac informácií."
+msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it."
+msgstr ""
 
 msgctxt "#31144"
 msgid "Enter add-on browser"

@@ -451,8 +451,8 @@ msgid "Update Service is disabled. Please enable and try again"
 msgstr "A frissítési szolgáltatás le van tiltva. Kérjük, engedélyezze és próbálja újra"
 
 msgctxt "#32107"
-msgid "Your Library Folders do not exist in Kodi Sources. Please run setup"
-msgstr "A könyvtármappák nem léteznek a Kodi forrásai közt. Kérjük, futtassa a varázslót"
+msgid "Your Library Folders do not exist in your video sources. Please run setup"
+msgstr ""
 
 msgctxt "#32108"
 msgid "No Shows in Addon Folder"
@@ -463,12 +463,12 @@ msgid "No Episode Updates Found"
 msgstr "Nem található frissebb epizód"
 
 msgctxt "#32110"
-msgid "Restart Kodi for changes is required"
-msgstr "Újra kell indítani a Kodi-t a változások alkalmazásához"
+msgid "Restart the app to apply the changes"
+msgstr ""
 
 msgctxt "#32111"
-msgid "Folders Failed to add to Kodi Sources"
-msgstr "A mappákat nem sikerült hozzáadni a Kodi forrásokhoz"
+msgid "Folders Failed to add to Video Sources"
+msgstr ""
 
 msgctxt "#32112"
 msgid "Library Auto Update Service is now turned off"
@@ -487,8 +487,8 @@ msgid "Error Cleaning Settings.xml. Old settings.xml files Restored."
 msgstr "Hiba a Settings.xml tisztítása közben. A régi settings.xml fájl helyreállításra került."
 
 msgctxt "#32116"
-msgid "This feature is only supported in kodi 18 and beyond"
-msgstr "Ezt a funkciót csak a Kodi 18 és az azt követő verziók támogatják"
+msgid "This feature is only supported in version 18 and beyond"
+msgstr ""
 
 msgctxt "#32117"
 msgid "Added to Favorites"
@@ -815,12 +815,12 @@ msgid "Write ANDRCOOKS log in reverse order"
 msgstr "ANDRCOOKS napló írása fordított sorrendben"
 
 msgctxt "#32198"
-msgid "[B]Kodi - Upload log file to pastebin[/B]"
-msgstr "[B]Kodi - Naplófájl feltöltése a pastebinre[/B]"
+msgid "[B]App - Upload log file to pastebin[/B]"
+msgstr ""
 
 msgctxt "#32199"
-msgid "Kodi log file uploaded to:"
-msgstr "Kodi naplófájl feltöltve:"
+msgid "App log file uploaded to:"
+msgstr ""
 
 msgctxt "#32200"
 msgid "check title"
@@ -1803,8 +1803,8 @@ msgid "[B]umbrellascrapers - Show Changelog[/B]"
 msgstr "[B]umbrellascrapers - Változások listájának megjelenítése[/B]"
 
 msgctxt "#32532"
-msgid "[B]View Kodi Log File[/B]"
-msgstr "[B]Kodi naplófájl megtekintése[/B]"
+msgid "[B]View App Log File[/B]"
+msgstr ""
 
 msgctxt "#32535"
 msgid "Play Random"
@@ -2051,8 +2051,8 @@ msgid "Logging Location"
 msgstr "Naplózás helye"
 
 msgctxt "#32618"
-msgid "kodi.log"
-msgstr "kodi.log"
+msgid "App log"
+msgstr ""
 
 msgctxt "#32619"
 msgid "ANDRCOOKS add-on log"
@@ -2119,8 +2119,8 @@ msgid "Auto Trakt Collections Syncing"
 msgstr "Trakt gyűjtemények automatikus szinkronizálása"
 
 msgctxt "#32646"
-msgid "Sync on Kodi Start"
-msgstr "Szinkronizálás a Kodi indulásakor"
+msgid "Sync on App Start"
+msgstr ""
 
 msgctxt "#32647"
 msgid "Schedule Updates Every - Hour/s"
@@ -2235,8 +2235,8 @@ msgid "[B]ANDRCOOKS[/B] : Clean library..."
 msgstr "[B]ANDRCOOKS[/B] : Könyvtár tisztitása..."
 
 msgctxt "#32677"
-msgid "Add folders to Kodi Sources Now..."
-msgstr "Mappák hozzáadása a Kodi forrásokhoz most..."
+msgid "Add folders to Video Sources Now..."
+msgstr ""
 
 msgctxt "#32678"
 msgid "Updated TV Show title"
@@ -2543,8 +2543,8 @@ msgid "Unwatched Count"
 msgstr "Nem megtekintettek száma"
 
 msgctxt "#33942"
-msgid "The ANDRCOOKS library path does not appear in the Kodi file sources and automatic library updates are therefore not possible. Please manually add the library path from ANDRCOOKS's settings to the Kodi file sources. If the path in the settings were not changed, ANDRCOOKS will use a directory in the addon profile to store library data."
-msgstr "Az ANDRCOOKS könyvtár elérési útvonala nem jelenik meg a Kodi fájlforrásaiban, ezért az automatikus könyvtárfrissítés nem lehetséges. Kérjük, manuálisan adja hozzá a könyvtár elérési útvonalát az ANDRCOOKS beállításaiból a Kodi fájlforrásaihoz. Ha a beállításokban szereplő elérési útvonal nem lett módosítva, az ANDRCOOKS a könyvtári adatok tárolására a kiegészítő profiljában lévő könyvtárat fogja használni."
+msgid "The ANDRCOOKS library path does not appear in your video sources and automatic library updates are therefore not possible. Please manually add the library path from ANDRCOOKS's settings to your video sources. If the path in the settings were not changed, ANDRCOOKS will use a directory in the addon profile to store library data."
+msgstr ""
 
 msgctxt "#35017"
 msgid "Air Information"
@@ -3208,7 +3208,7 @@ msgstr "Ikon és poszter sikeresen törölve!"
 
 msgctxt "#40080"
 msgid "Trakt Tokens are out of sync and have been revoked. Please re-authorize Trakt in My Accounts module and reboot."
-msgstr "A Trakt tokenek nem szinkronizálódtak és visszavonták őket. Kérjük, engedélyezze újra a Traktet a Fiókjaim modulban és indítsa újra a Kodit."
+msgstr "A Trakt tokenek nem szinkronizálódtak és visszavonták őket. Kérjük, engedélyezze újra a Traktet a Fiókjaim modulban és indítsa újra az alkalmazást."
 
 msgctxt "#40081"
 msgid "Prioritize Dolby-Vision above HDR"
@@ -3355,8 +3355,8 @@ msgid "Authorization"
 msgstr "Hitelesítés"
 
 msgctxt "#40122"
-msgid "Launch ANDRCOOKS on Kodi Start"
-msgstr "Indítsa el az ANDRCOOKS-t a Kodi indulásakor"
+msgid "Launch ANDRCOOKS on App Start"
+msgstr ""
 
 msgctxt "#40123"
 msgid "[B]SETTINGS[/B] : Trakt"
@@ -4639,7 +4639,7 @@ msgid "Hidden"
 msgstr ""
 
 msgctxt "#40397"
-msgid "Use Full Context Menu in Widgets (Kodi 20 Only)"
+msgid "Use Full Context Menu in Widgets (Version 20 Only)"
 msgstr ""
 
 msgctxt "#40398"
@@ -6222,7 +6222,7 @@ msgid "Apply this settings backup? Accounts not included in the backup will be k
 msgstr ""
 
 msgctxt "#40834"
-msgid "Settings imported. Restart Kodi to apply all changes. Transferred accounts may need authorization again if the service rejects their saved session."
+msgid "Settings imported. Restart the app to apply all changes. Transferred accounts may need authorization again if the service rejects their saved session."
 msgstr ""
 
 msgctxt "#40835"
@@ -6358,7 +6358,7 @@ msgid "Download Manager"
 msgstr ""
 
 msgctxt "#40868"
-msgid "View download progress and recent results. Select a download to cancel, remove or resume it when supported. Resume requires a local partial file and a valid server link, and remains available after Kodi restarts."
+msgid "View download progress and recent results. Select a download to cancel, remove or resume it when supported. Resume requires a local partial file and a valid server link, and remains available after the app restarts."
 msgstr ""
 
 msgctxt "#40869"

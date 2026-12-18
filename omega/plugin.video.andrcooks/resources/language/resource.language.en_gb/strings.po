@@ -451,7 +451,7 @@ msgid "Update Service is disabled. Please enable and try again"
 msgstr ""
 
 msgctxt "#32107"
-msgid "Your Library Folders do not exist in Kodi Sources. Please run setup"
+msgid "Your Library Folders do not exist in your video sources. Please run setup"
 msgstr ""
 
 msgctxt "#32108"
@@ -463,11 +463,11 @@ msgid "No Episode Updates Found"
 msgstr ""
 
 msgctxt "#32110"
-msgid "Restart Kodi for changes is required"
+msgid "Restart the app to apply the changes"
 msgstr ""
 
 msgctxt "#32111"
-msgid "Folders Failed to add to Kodi Sources"
+msgid "Folders Failed to add to Video Sources"
 msgstr ""
 
 msgctxt "#32112"
@@ -487,7 +487,7 @@ msgid "Error Cleaning Settings.xml. Old settings.xml files Restored."
 msgstr ""
 
 msgctxt "#32116"
-msgid "This feature is only supported in kodi 18 and beyond"
+msgid "This feature is only supported in version 18 and beyond"
 msgstr ""
 
 msgctxt "#32117"
@@ -815,11 +815,11 @@ msgid "Write ANDRCOOKS log in reverse order"
 msgstr ""
 
 msgctxt "#32198"
-msgid "[B]Kodi - Upload log file to pastebin[/B]"
+msgid "[B]App - Upload log file to pastebin[/B]"
 msgstr ""
 
 msgctxt "#32199"
-msgid "Kodi log file uploaded to:"
+msgid "App log file uploaded to:"
 msgstr ""
 
 msgctxt "#32200"
@@ -1803,7 +1803,7 @@ msgid ""
 msgstr ""
 
 msgctxt "#32532"
-msgid "[B]View Kodi Log File[/B]"
+msgid "[B]View App Log File[/B]"
 msgstr ""
 
 msgctxt "#32535"
@@ -2052,7 +2052,7 @@ msgid "Logging Location"
 msgstr ""
 
 msgctxt "#32618"
-msgid "kodi.log"
+msgid "App log"
 msgstr ""
 
 msgctxt "#32619"
@@ -2120,7 +2120,7 @@ msgid "Auto Trakt Collections Syncing"
 msgstr ""
 
 msgctxt "#32646"
-msgid "Sync on Kodi Start"
+msgid "Sync on App Start"
 msgstr ""
 
 msgctxt "#32647"
@@ -2236,7 +2236,7 @@ msgid "[B]ANDRCOOKS[/B] : Clean library..."
 msgstr ""
 
 msgctxt "#32677"
-msgid "Add folders to Kodi Sources Now..."
+msgid "Add folders to Video Sources Now..."
 msgstr ""
 
 msgctxt "#32678"
@@ -2532,7 +2532,7 @@ msgid "Unwatched Count"
 msgstr ""
 
 msgctxt "#33942"
-msgid "The ANDRCOOKS library path does not appear in the Kodi file sources and automatic library updates are therefore not possible. Please manually add the library path from ANDRCOOKS's settings to the Kodi file sources. If the path in the settings were not changed, ANDRCOOKS will use a directory in the addon profile to store library data."
+msgid "The ANDRCOOKS library path does not appear in your video sources and automatic library updates are therefore not possible. Please manually add the library path from ANDRCOOKS's settings to your video sources. If the path in the settings were not changed, ANDRCOOKS will use a directory in the addon profile to store library data."
 msgstr ""
 
 msgctxt "#35017"
@@ -3368,7 +3368,7 @@ msgid "Authorization"
 msgstr ""
 
 msgctxt "#40122"
-msgid "Launch ANDRCOOKS on Kodi Start"
+msgid "Launch ANDRCOOKS on App Start"
 msgstr ""
 
 msgctxt "#40123"
@@ -4452,7 +4452,7 @@ msgid "Hidden"
 msgstr ""
 
 msgctxt "#40397"
-msgid "Use Full Context Menu in Widgets (Kodi 20 Only)"
+msgid "Use Full Context Menu in Widgets (Version 20 Only)"
 msgstr ""
 
 msgctxt "#40398"
@@ -6237,7 +6237,7 @@ msgid "Apply this settings backup? Accounts not included in the backup will be k
 msgstr ""
 
 msgctxt "#40834"
-msgid "Settings imported. Restart Kodi to apply all changes. Transferred accounts may need authorization again if the service rejects their saved session."
+msgid "Settings imported. Restart the app to apply all changes. Transferred accounts may need authorization again if the service rejects their saved session."
 msgstr ""
 
 msgctxt "#40835"
@@ -6373,7 +6373,7 @@ msgid "Download Manager"
 msgstr ""
 
 msgctxt "#40868"
-msgid "View download progress and recent results. Select a download to cancel, remove or resume it when supported. Resume requires a local partial file and a valid server link, and remains available after Kodi restarts."
+msgid "View download progress and recent results. Select a download to cancel, remove or resume it when supported. Resume requires a local partial file and a valid server link, and remains available after the app restarts."
 msgstr ""
 
 msgctxt "#40869"

@@ -354,8 +354,8 @@ msgid "Channel options"
 msgstr "Thiết lập kênh"
 
 msgctxt "#31098"
-msgid "Select your Kodi user profile[CR]to login and continue"
-msgstr "Chọn hồ sơ người dùng Kodi[CR]để đăng nhập và tiếp tục"
+msgid "Select your user profile[CR]to login and continue"
+msgstr ""
 
 #. viewtype name
 msgctxt "#31099"
@@ -435,8 +435,8 @@ msgid "Enter add-on browser"
 msgstr "Truy cập trình duyệt tiện ích"
 
 msgctxt "#31119"
-msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your Kodi experience."
-msgstr "Bạn chưa cài đặt bất kỳ tiện ích nào. Truy cập trình duyệt tiện ích để duyệt qua bộ sưu tập của chúng tôi và cải thiện trải nghiệm Kodi của bạn."
+msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your experience."
+msgstr ""
 
 msgctxt "#31120"
 msgid "You did not set up a weather provider yet. In order to view weather information, choose a weather provider and set up your location."
@@ -531,8 +531,8 @@ msgid "Play speed"
 msgstr "Tốc độ phát"
 
 msgctxt "#31143"
-msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it. Please visit http://kodi.wiki/view/PVR to learn more."
-msgstr "Bạn chưa thiết lập PVR. Để sử dụng PVR, chọn một tiện ích máy khách PVR và cấu hình nó. Vui lòng truy cập http://kodi.wiki/view/PVR để tìm hiểu thêm."
+msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it."
+msgstr ""
 
 msgctxt "#31144"
 msgid "Enter add-on browser"

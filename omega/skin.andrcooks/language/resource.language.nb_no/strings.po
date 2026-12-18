@@ -354,8 +354,8 @@ msgid "Channel options"
 msgstr "Kanalalternativer"
 
 msgctxt "#31098"
-msgid "Select your Kodi user profile[CR]to login and continue"
-msgstr "Velg din Kodi brukerprofil[CR]for å logge inn og fortsette"
+msgid "Select your user profile[CR]to login and continue"
+msgstr ""
 
 #. viewtype name
 msgctxt "#31099"
@@ -435,8 +435,8 @@ msgid "Enter add-on browser"
 msgstr "Gå til utvidelser"
 
 msgctxt "#31119"
-msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your Kodi experience."
-msgstr "Du har ingen tillegg installert enda. Besøk din tilleggsutforsker for å se gjennom vår samling og forbedre din Kodi-opplevelse."
+msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your experience."
+msgstr ""
 
 msgctxt "#31120"
 msgid "You did not set up a weather provider yet. In order to view weather information, choose a weather provider and set up your location."
@@ -531,8 +531,8 @@ msgid "Play speed"
 msgstr "Avspillingshastighet"
 
 msgctxt "#31143"
-msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it. Please visit http://kodi.wiki/view/PVR to learn more."
-msgstr "Du har ikke satt opp PVR enda. For å bruke PVR, velg et PVR-klient -tillegg og sett det opp. Besøk http://kodi.wiki/view/PVR for å finne ut mer."
+msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it."
+msgstr ""
 
 msgctxt "#31144"
 msgid "Enter add-on browser"

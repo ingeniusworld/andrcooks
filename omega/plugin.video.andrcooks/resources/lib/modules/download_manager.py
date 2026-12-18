@@ -103,7 +103,7 @@ class DownloadStore:
             for row in rows:
                 if row['status'] in ACTIVE and not self.window.getProperty(self.marker(row['id'])):
                     con.execute("UPDATE downloads SET status='Interrupted', message=? WHERE id=?",
-                                ('Kodi or the download worker stopped before completion.', row['id']))
+                                ('The app or the download worker stopped before completion.', row['id']))
             result = [dict(row) for row in con.execute('''SELECT downloads.*,
                 EXISTS(SELECT 1 FROM resume_requests r WHERE r.id=downloads.id) AS can_resume FROM downloads
                 ORDER BY CASE WHEN status IN ('Connecting','Awaiting confirmation','Downloading','Retrying','Cancelling')

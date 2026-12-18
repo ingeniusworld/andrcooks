@@ -287,7 +287,7 @@ class Navigator:
 			('Add-ons',             'addons://sources/video/'),
 			('Video Library',       'library://video/'),
 			('My Shortcut Folders', '__shortcut_folders__'),
-			('Kodi Commands',       '__kodi_commands__'),
+			('System Commands',     '__kodi_commands__'),
 			('Enter Manually',      '__manual__'),
 		]
 		sel = control.selectDialog([t[0] for t in TOP], heading=heading)
@@ -359,12 +359,12 @@ class Navigator:
 			('Shutdown Menu',        'ActivateWindow(ShutdownMenu)'),
 			('Suspend',              'Suspend()'),
 			('Reboot',               'Reboot()'),
-			('Quit Kodi',            'Quit()'),
+			('Quit App',             'Quit()'),
 			('Update Video Library', 'UpdateLibrary(video)'),
 			('Update Music Library', 'UpdateLibrary(music)'),
 			('Toggle Debug Logging', 'ToggleDebug()'),
 		]
-		sel = control.selectDialog([c[0] for c in COMMANDS], heading='Kodi Commands')
+		sel = control.selectDialog([c[0] for c in COMMANDS], heading='System Commands')
 		return COMMANDS[sel][1] if 0 <= sel < len(COMMANDS) else None
 
 	@staticmethod

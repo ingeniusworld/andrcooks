@@ -1,3 +1,5 @@
+ANDRCOOKS is based on Umbrella by the Umbrella developers (https://github.com/umbrellaplug/umbrellaplug.github.io), used under the GNU GPL v3.
+
 Superhero Icon ginkaewicons - https://iconscout.com/contributors/friend4331
 Wil83 - language string translations
 Adam the red coat. :)

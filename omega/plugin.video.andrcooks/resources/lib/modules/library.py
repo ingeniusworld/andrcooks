@@ -144,7 +144,7 @@ class lib_tools:
 				if folder_setup:
 					contains = True
 					return contains
-				msg = 'Your Library Folders do not exist in Kodi Sources.  Would you like to run full setup of Library Folders to Kodi Sources now?'
+				msg = 'Your Library Folders do not exist in your video sources.  Would you like to run full setup of Library Folders to your video sources now?'
 				if control.yesnoDialog(msg, '', ''):
 					lib_tools.total_setup()
 					folder_setup = True

@@ -356,8 +356,8 @@ msgid "Channel options"
 msgstr "Kanāla opcijas"
 
 msgctxt "#31098"
-msgid "Select your Kodi user profile[CR]to login and continue"
-msgstr "Atlasiet savu Kodi lietotāja profilu,[CR]lai pieslēgtos un turpinātu"
+msgid "Select your user profile[CR]to login and continue"
+msgstr ""
 
 #. viewtype name
 msgctxt "#31099"
@@ -438,7 +438,7 @@ msgid "Enter add-on browser"
 msgstr ""
 
 msgctxt "#31119"
-msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your Kodi experience."
+msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your experience."
 msgstr ""
 
 msgctxt "#31120"
@@ -535,7 +535,7 @@ msgid "Play speed"
 msgstr "Atskaņošanas ātrums"
 
 msgctxt "#31143"
-msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it. Please visit http://kodi.wiki/view/PVR to learn more."
+msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it."
 msgstr ""
 
 msgctxt "#31144"

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="repository.andrcooks" name="ANDRCOOKS Repository" version="1.0.1" provider-name="ANDRCOOKS">
+<addon id="repository.andrcooks" name="ANDRCOOKS Repository" version="1.0.2" provider-name="ANDRCOOKS">
     <extension point="xbmc.addon.repository" name="ANDRCOOKS Repository">
         <dir minversion="18.9.701" maxversion="19.5">
             <info compressed="false">https://raw.githubusercontent.com/ingeniusworld/andrcooks/master/matrix/zips/addons.xml</info>
@@ -24,7 +24,7 @@
     </extension>
     <extension point="xbmc.addon.metadata">
         <summary>ANDRCOOKS Repository</summary>
-        <description>Repository for the ANDRCOOKS video plugin. ANDRCOOKS is based on Umbrella by the Umbrella developers, used under the GNU GPL v3.</description>
+        <description>Repository for the ANDRCOOKS video plugin.</description>
         <disclaimer></disclaimer>
         <platform>all</platform>
         <assets>

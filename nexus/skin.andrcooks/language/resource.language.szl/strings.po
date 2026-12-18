@@ -354,8 +354,8 @@ msgid "Channel options"
 msgstr "Sztelōnki kanału"
 
 msgctxt "#31098"
-msgid "Select your Kodi user profile[CR]to login and continue"
-msgstr "Ôbier swōj profil Kodi,[CR]coby sie wlogować i kōntynuować"
+msgid "Select your user profile[CR]to login and continue"
+msgstr ""
 
 #. viewtype name
 msgctxt "#31099"
@@ -435,8 +435,8 @@ msgid "Enter add-on browser"
 msgstr "Wlyź do przeziyrŏczki przidŏwkōw"
 
 msgctxt "#31119"
-msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your Kodi experience."
-msgstr "Niy mŏsz jeszcze żŏdnych zainstalowanych przidŏwek. Nawiydź przeziyrŏczkã przidŏwkōw, coby przezdrzić naszã kolekcyjõ i rozszyrzić Kodi ô nadbytnie funkcyje."
+msgid "You do not have any add-ons installed yet. Visit our add-on browser to browse through our collection and improve your experience."
+msgstr ""
 
 msgctxt "#31120"
 msgid "You did not set up a weather provider yet. In order to view weather information, choose a weather provider and set up your location."
@@ -531,7 +531,7 @@ msgid "Play speed"
 msgstr "Gibkość ôdtwŏrzaniŏ"
 
 msgctxt "#31143"
-msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it. Please visit http://kodi.wiki/view/PVR to learn more."
+msgid "You did not set up PVR yet. In order to use PVR, choose a PVR client addon and configure it."
 msgstr ""
 
 msgctxt "#31144"

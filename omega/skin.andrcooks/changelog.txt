@@ -1,0 +1,2 @@
+[B]Update - v1.0.2 - Dec 17th, 2026[/B]
+--[Change] Plain wording in the crash tip and the profile, add-on and PVR messages, and the System info Privacy policy button is hidden. The description is shorter, and the credits moved to credit.txt.

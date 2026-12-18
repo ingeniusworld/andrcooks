@@ -1,3 +1,7 @@
+[B]Update - v6.8.10 - Dec 17th, 2026[/B]
+--[Change] The add-on description is shorter, and the credits now sit at the top of credit.txt, next to the license file.
+--[Change] Menus, settings and messages use plain names for the media player, such as System Commands, Quit App and App log.
+
 [B]Update - v6.8.09 - Dec 16th, 2026[/B]
 --[Change] Menus, pop-ups, dialog titles and the log and changelog viewers now say ANDRCOOKS instead of Umbrella. The credits to Umbrella stay, and the names sent to Real-Debrid, Trakt and other services are unchanged, so existing sign-ins keep working.
 

@@ -143,21 +143,10 @@ def rename_in_strings(tree, app_name):
 # text, how many times it appears; the build stops if a count changes, so an
 # add-on update can't slip one past.
 APP_TEXT = [
-    # The Umbrella and Umbrestuary words on these screens were changed to
-    # ANDRCOOKS in the add-on itself (6.8.09, skin 1.0.1, helper 0.6.18).
-    # What is left here is Kodi's name, which the Kodi add-on keeps.
-    ("plugin.video.andrcooks", "**/*.py", "heading='Kodi Commands'", "heading='{app} Commands'", 1),
-    ("plugin.video.andrcooks", "**/*.py", "'Quit Kodi'", "'Quit {app}'", 1),
-    ("plugin.video.andrcooks", "**/*.py", "heading = '[B]%s -  LogFile[/B]' % ('ANDRCOOKS' if name.lower() == 'umbrella' else name)",
-     "heading = '[B]%s -  LogFile[/B]' % ('{app}' if name.lower() == 'kodi' else '{app} Add-on')", 1),
-    ("plugin.video.andrcooks", "**/*.py", "do not exist in Kodi Sources.  Would you like to run full setup of Library Folders to Kodi Sources now?",
-     "do not exist in your video sources.  Would you like to run full setup of Library Folders to your video sources now?", 1),
-    ("plugin.video.andrcooks", "**/*.py", "'Kodi or the download worker stopped", "'{app} or the download worker stopped", 1),
-    ("skin.andrcooks", "xml/Custom_1117_ExtraInfoContent.xml", "How to fix Kodi crashes", "How to fix {app} crashes", 1),
-    # System info > Privacy policy shows Kodi's own policy, which is not the
-    # app's to rebrand, so the app leaves that page out.
-    ("skin.andrcooks", "xml/SettingsSystemInfo.xml", "<description>Button Privacy policy</description>",
-     "<description>Button Privacy policy</description>\n\t\t\t\t\t<visible>false</visible>", 1),
+    # The Umbrella, Umbrestuary and Kodi words on these screens were changed in
+    # the add-ons themselves (add-on 6.8.10, skin 1.0.2, helper 0.6.18), so
+    # add-on updates keep them. Add a line here only for text the add-ons
+    # can't change for everyone.
 ]
 
 
