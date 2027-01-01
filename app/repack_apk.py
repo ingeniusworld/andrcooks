@@ -216,7 +216,73 @@ def brand_icon(work, ref, art_dir, done):
             print("left as is (not an image): %s" % os.path.relpath(path, work))
 
 
-def brand_artwork(work, art_dir):
+# Launcher icon sizes per density, in pixels.
+ICON_DENSITIES = {"ldpi": 36, "mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
+VERSION_CODE = "2103001"  # above the crash-fix build (2103000)
+
+
+def add_launcher_icons(work, art_dir):
+    """Give the app an adaptive icon (Android 8+: black background layer, mask
+    foreground inside the safe zone), legacy and round icons for every density,
+    and raise versionCode so it installs over the crash-fix build."""
+    res = os.path.join(work, "res")
+    for dens, px in ICON_DENSITIES.items():
+        for name, kind in (("andrcooks_launcher", "icon"), ("andrcooks_launcher_round", "round")):
+            d = os.path.join(res, "mipmap-" + dens)
+            os.makedirs(d, exist_ok=True)
+            art.make(kind, (px, px), art_dir).save(os.path.join(d, name + ".png"), format="PNG")
+    nodpi = os.path.join(res, "drawable-nodpi")
+    os.makedirs(nodpi, exist_ok=True)
+    art.make("foreground", (432, 432), art_dir).save(os.path.join(nodpi, "andrcooks_icon_fg.png"), format="PNG")
+    art.make("background", (432, 432), art_dir).convert("RGB").save(
+        os.path.join(nodpi, "andrcooks_icon_bg.png"), format="PNG")
+    adaptive = os.path.join(res, "mipmap-anydpi-v26")
+    os.makedirs(adaptive, exist_ok=True)
+    for name in ("andrcooks_launcher", "andrcooks_launcher_round"):
+        write(os.path.join(adaptive, name + ".xml"),
+              '<?xml version="1.0" encoding="utf-8"?>\n'
+              '<adaptive-icon xmlns:android="%s">\n'
+              '    <background android:drawable="@drawable/andrcooks_icon_bg"/>\n'
+              '    <foreground android:drawable="@drawable/andrcooks_icon_fg"/>\n'
+              '</adaptive-icon>\n' % ANDROID)
+    path = os.path.join(work, "AndroidManifest.xml")
+    manifest = read(path)
+    root = ET.fromstring(manifest)
+    old_code = root.get(A + "versionCode")
+    yml_path = os.path.join(work, "apktool.yml")
+    yml = read(yml_path) if os.path.exists(yml_path) else ""
+    yml_match = re.search(r"(?m)^(\s*versionCode:\s*)'?(\d+)'?\s*$", yml)
+    if old_code is None and yml_match:
+        # apktool 2.x keeps versionCode in apktool.yml, not in the manifest.
+        old_code = yml_match.group(2)
+    if old_code is None or int(old_code) >= int(VERSION_CODE):
+        raise SystemExit("versionCode %s is not below %s" % (old_code, VERSION_CODE))
+    if root.get(A + "versionCode") is not None:
+        manifest = manifest.replace('android:versionCode="%s"' % old_code,
+                                    'android:versionCode="%s"' % VERSION_CODE, 1)
+    if yml_match:
+        yml = yml[:yml_match.start()] + yml_match.group(1) + VERSION_CODE + yml[yml_match.end():]
+        write(yml_path, yml)
+    app = root.find("application")
+    for attr, value in (("icon", "@mipmap/andrcooks_launcher"),
+                        ("roundIcon", "@mipmap/andrcooks_launcher_round")):
+        head, sep, tail = manifest.partition("<application")
+        tag, end, rest = tail.partition(">")
+        old = app.get(A + attr)
+        if old:
+            if 'android:%s="%s"' % (attr, old) not in tag:
+                raise SystemExit("cannot find application android:%s" % attr)
+            tag = tag.replace('android:%s="%s"' % (attr, old), 'android:%s="%s"' % (attr, value))
+        else:
+            tag += ' android:%s="%s"' % (attr, value)
+        manifest = head + sep + tag + end + rest
+    write(path, manifest)
+    print("launcher icons: adaptive, legacy and round for %d densities; versionCode %s -> %s"
+          % (len(ICON_DENSITIES), old_code, VERSION_CODE))
+
+
+def brand_artwork(
+work, art_dir):
     path = os.path.join(work, "AndroidManifest.xml")
     manifest = read(path)
     root = ET.fromstring(manifest)
@@ -391,6 +457,7 @@ def main():
     rename_app(a.work, a.name)
     rename_in_code(a.work, a.package, a.name)
     brand_artwork(a.work, a.art)
+    add_launcher_icons(a.work, a.art)
 
     assets = os.path.join(a.work, "assets")
     for needed in ("addons", "system"):
