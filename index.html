@@ -1,2 +1,82 @@
 <!DOCTYPE html>
-<a href="repository.andrcooks-1.0.3.zip">repository.andrcooks-1.0.3.zip</a>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANDRCOOKS</title>
+<meta name="description" content="Download the ANDRCOOKS app for Fire TV and Android, and the ANDRCOOKS add-on repository.">
+<link rel="icon" href="app/art/icon.png">
+<style>
+  :root { --red: #E10600; --black: #000; --card: #111; --line: #2a2a2a; --text: #f2f2f2; --muted: #b5b5b5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--black); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.55; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 56px; }
+  header { text-align: center; margin-bottom: 28px; }
+  header img { width: min(280px, 70vw); height: auto; }
+  h1 { font-size: 1.9rem; margin: 8px 0 4px; }
+  h2 { font-size: 1.45rem; margin: 0 0 6px; color: #fff; }
+  h3 { font-size: 1.1rem; margin: 22px 0 8px; color: var(--red); }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); }
+  section { background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--red); border-radius: 12px; padding: 22px 22px 24px; margin: 22px 0; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin: 18px 0 6px; }
+  .btn { display: inline-block; background: var(--red); color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; padding: 14px 22px; border-radius: 10px; border: 2px solid var(--red); }
+  .btn:hover, .btn:focus { background: #b80500; border-color: #b80500; }
+  .btn small { display: block; font-weight: 400; font-size: .85rem; opacity: .9; }
+  .btn.alt { background: transparent; color: #fff; border-color: var(--red); }
+  .btn.alt:hover, .btn.alt:focus { background: #1c0000; }
+  .short { display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.15rem; background: #000; border: 1px dashed var(--red); border-radius: 8px; padding: 6px 12px; color: #fff; word-break: break-all; }
+  ol { padding-left: 1.4em; }
+  li { margin: 8px 0; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: #000; padding: 1px 6px; border-radius: 4px; }
+  a { color: #ff4a45; }
+  .note { border-left: 3px solid var(--red); padding-left: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="app/art/logo-hires.png" alt="ANDRCOOKS logo: red ski mask over Andrcooks in white script">
+    <h1>ANDRCOOKS</h1>
+    <p class="muted">The ANDRCOOKS app for Fire TV, Android phones and tablets.</p>
+  </header>
+
+  <section id="download">
+    <h2>Download the app</h2>
+    <p>The ANDRCOOKS app comes with the ANDRCOOKS add-on, the ANDRCOOKS skin and CocoScrapers already installed. It is free.</p>
+    <div class="buttons">
+      <a class="btn" href="https://github.com/ingeniusworld/andrcooks/releases/download/app-21.3-2103001/ANDRCOOKS-FireTV.apk">Fire TV / Firestick<small>ANDRCOOKS-FireTV.apk</small></a>
+      <a class="btn alt" href="https://github.com/ingeniusworld/andrcooks/releases/download/app-21.3-2103001/ANDRCOOKS-Android.apk">Android phone / tablet<small>ANDRCOOKS-Android.apk</small></a>
+    </div>
+    <p class="muted">If one file doesn't install on your device, try the other.</p>
+
+    <h3>Install on a Firestick or Fire TV</h3>
+    <p>On the Firestick, type this short address into the Downloader app:</p>
+    <p><span class="short">ingeniusworld.github.io/andrcooks/tv</span></p>
+    <ol>
+      <li>On your Firestick, open the Amazon Appstore, search for <strong>Downloader</strong> (the free app by AFTVnews) and install it.</li>
+      <li>Go to <strong>Settings &gt; My Fire TV &gt; Developer options &gt; Install unknown apps</strong> and turn on <strong>Downloader</strong>.<br>
+        <span class="muted">If you don't see Developer options, go to Settings &gt; My Fire TV &gt; About and click the name of your device 7 times, then go back.</span></li>
+      <li>Open <strong>Downloader</strong>, type <span class="short">ingeniusworld.github.io/andrcooks/tv</span> and select <strong>Go</strong>.</li>
+      <li>When the download finishes, select <strong>Install</strong>, then <strong>Open</strong>.</li>
+      <li>Optional: Downloader may ask to delete the APK file. Select <strong>Delete</strong> to save space.</li>
+    </ol>
+
+    <h3>Install on an Android phone or tablet</h3>
+    <ol>
+      <li>Open this page on the phone or tablet and tap <strong>Android phone / tablet</strong>, or go to <span class="short">ingeniusworld.github.io/andrcooks/android</span>.</li>
+      <li>Open the downloaded file. If Android asks, allow your browser to install apps.</li>
+      <li>Tap <strong>Install</strong>, then <strong>Open</strong>.</li>
+    </ol>
+    <p class="note">Streams need a debrid or Easynews account, set up inside ANDRCOOKS under Tools &gt; Settings.</p>
+  </section>
+
+  <section id="repository">
+    <h2>ANDRCOOKS add-on repository</h2>
+    <p>To add ANDRCOOKS to a media player you already use, add this source under File Manager:</p>
+    <p><span class="short">https://ingeniusworld.github.io/andrcooks/</span></p>
+    <p>Repository zip: <a href="repository.andrcooks-1.0.3.zip">repository.andrcooks-1.0.3.zip</a></p>
+  </section>
+</main>
+</body>
+</html>
