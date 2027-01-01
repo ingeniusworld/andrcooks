@@ -1,15 +1,20 @@
 """Make ANDRCOOKS artwork in whatever size and format an existing image has.
 
 The art folder holds:
-  icon.png      512x512 app icon (red ANDRCOOKS logo on a dark rounded square)
-  fanart.jpg    1920x1080 background with the ANDRCOOKS name
-  wordmark.png  the ANDRCOOKS name on a transparent background
+  icon.png      512x512 app icon (red ski mask on black)
+  mask-hires.png  the red ski mask (#E10600) on a transparent background,
+                traced to vector from the 215x302 source (mask-hires.svg)
+  logo-hires.png  the full logo (red ski mask over the white "Andrcooks" script)
+                on a transparent background
+  fanart.jpg    1920x1080 black background with the full logo
+  wordmark.png  the full logo on a transparent background, for wide headers
 """
+import math
 import os
 
 from PIL import Image
 
-DARK = (12, 10, 11)
+DARK = (0, 0, 0)  # brand background: black
 
 
 def _load(art_dir, name):
@@ -40,37 +45,56 @@ def _centered(canvas, img):
 def make(kind, size, art_dir):
     w, h = size
     if kind == "icon":
-        return _contain(_load(art_dir, "icon.png"), size) if w == h else make("banner", size, art_dir)
+        if w != h:
+            return make("banner", size, art_dir)
+        # Legacy launcher icon: the mask on black, about 82 percent of the height.
+        canvas = Image.new("RGBA", size, DARK + (255,))
+        return _centered(canvas, _contain(_load(art_dir, "mask-hires.png"), (w, int(round(h * 0.82)))))
     if kind == "foreground":
-        # Adaptive icon foreground: the launcher masks the outer third, so the
-        # logo sits inside the middle 60 percent on a transparent layer.
-        logo = _contain(_load(art_dir, "icon.png"), (int(w * 0.62), int(h * 0.62)))
+        # Adaptive icon foreground: launchers show the middle 72 of the 108 dp
+        # layer. The mask is drawn about 66 dp tall (66 percent of the canvas),
+        # which fills the safe zone; its farthest pixels stay inside the 72 dp
+        # visible circle, so circle and squircle masks do not crop it.
+        src = _load(art_dir, "mask-hires.png")
+        logo = _contain(src, (w, int(round(min(w, h) * 0.66))))
         return _centered(Image.new("RGBA", size, (0, 0, 0, 0)), logo)
+    if kind == "round":
+        # Round launcher icon: the mask on a black circle.
+        from PIL import ImageDraw
+        big = Image.new("L", (w * 4, h * 4), 0)
+        ImageDraw.Draw(big).ellipse((0, 0, w * 4 - 1, h * 4 - 1), fill=255)
+        canvas = Image.new("RGBA", size, (0, 0, 0, 0))
+        canvas.paste(DARK + (255,), (0, 0, w, h), big.resize(size, Image.LANCZOS))
+        logo = _contain(_load(art_dir, "mask-hires.png"), (w, int(round(h * 0.74))))
+        return _centered(canvas, logo)
     if kind == "glyph":
         # White see-through mark, for places where the skin tints the picture
         # with its own color (Kodi's vendor_icon.png).
-        src = _load(art_dir, "icon.png")
+        src = _load(art_dir, "mask-hires.png")
         r, g, b, a = src.split()
         bright = Image.merge("RGB", (r, g, b)).convert("L").point(lambda v: 0 if v < 40 else min(255, v * 2))
         alpha = Image.composite(bright, Image.new("L", src.size, 0), a)
         mark = Image.merge("RGBA", (Image.new("L", src.size, 255),) * 3 + (alpha,))
         return _contain(mark, size)
     if kind == "wordmark":
-        logo = _contain(_load(art_dir, "wordmark.png"), (int(w * 0.9), int(h * 0.9)))
+        logo = _contain(_load(art_dir, "logo-hires.png"), (int(w * 0.9), int(h * 0.9)))
         return _centered(Image.new("RGBA", size, (0, 0, 0, 0)), logo)
     if kind == "background":
         return Image.new("RGBA", size, DARK + (255,))
     if kind == "banner":
-        canvas = _cover(_load(art_dir, "fanart.jpg"), size)
-        return canvas
+        # TV banner: the full logo on black.
+        canvas = Image.new("RGBA", size, DARK + (255,))
+        return _centered(canvas, _contain(_load(art_dir, "logo-hires.png"), (int(w * 0.9), int(h * 0.86))))
     if kind == "splash":
-        return _cover(_load(art_dir, "fanart.jpg"), size)
+        # Splash: the full logo centred on black.
+        canvas = Image.new("RGBA", size, DARK + (255,))
+        return _centered(canvas, _contain(_load(art_dir, "logo-hires.png"), (int(w * 0.6), int(h * 0.62))))
     if kind == "launch":
         # Android start screen. Android crops it to fill the screen from the
         # middle, so on a phone held upright only a narrow middle strip shows:
-        # the logo stays small and centred on a plain dark background.
-        side = int(min(w, h) * 0.42)
-        logo = _contain(_load(art_dir, "icon.png"), (side, side))
+        # the full logo stays inside that strip, centred on black.
+        strip = min(w, h) * 9 / 16
+        logo = _contain(_load(art_dir, "logo-hires.png"), (int(strip * 0.8), int(min(w, h) * 0.6)))
         return _centered(Image.new("RGBA", size, DARK + (255,)), logo)
     raise ValueError(kind)
 
